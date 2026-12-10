@@ -1,0 +1,55 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 7 — Erreurs et exceptions</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-06.html">← Ch.6</a><a href="chapitre-08.html">Ch.8 →</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 7 · 3 h</span><h1>Erreurs et exceptions : apprendre à réagir</h1><p>Un programme ne fonctionne pas toujours du premier coup. Une donnée inattendue, un fichier absent ou une faute de syntaxe peuvent interrompre son exécution. Un bon programmeur apprend à lire les messages d'erreur et à prévoir les situations possibles.</p>
+<h2>1. Reconnaître les grandes familles d'erreurs</h2><table><tr><th>Type</th><th>Ce qui se passe</th><th>Exemple courant</th></tr><tr><td>Erreur de syntaxe</td><td>Python ne peut pas lire l'instruction.</td><td>Oublier les deux-points après <code>if</code>.</td></tr><tr><td>Erreur d'exécution</td><td>Le programme démarre, puis rencontre un problème.</td><td>Diviser par zéro ou ouvrir un fichier absent.</td></tr><tr><td>Erreur logique</td><td>Le programme s'exécute mais donne un mauvais résultat.</td><td>Calculer une moyenne avec le mauvais diviseur.</td></tr></table>
+<div class="cest">Un message d'erreur ressemble à un voyant sur un tableau de bord : il indique qu'il faut vérifier quelque chose, pas que tout le véhicule est perdu.</div>
+<h3>Observer une erreur sans paniquer</h3><pre class="code">
+# Modifiez le diviseur pour observer le résultat.
+nombre = 12
+diviseur = 0
+print(nombre / diviseur)
+</pre><p>Repérez le nom de l'exception et la ligne concernée. Ici, l'opération provoque une <code>ZeroDivisionError</code>.</p>
+<h2>2. Protéger une instruction avec try et except</h2><p>Le bloc <code>try</code> contient le code qui peut échouer. Le bloc <code>except</code> définit la réaction à adopter si l'exception annoncée se produit.</p><pre class="code">
+try:
+    age = int(input("Votre âge : "))
+    print("L'année prochaine, vous aurez", age + 1, "ans.")
+except ValueError:
+    print("Saisie incorrecte : entrez un nombre entier.")
+</pre><div class="attention">Évitez un <code>except:</code> trop général qui masque tous les problèmes. Ciblez autant que possible l'exception attendue.</div>
+<h3>Plusieurs situations à traiter</h3><pre class="code">
+try:
+    a = float(input("Premier nombre : "))
+    b = float(input("Deuxième nombre : "))
+    resultat = a / b
+except ValueError:
+    print("Vous devez saisir des nombres.")
+except ZeroDivisionError:
+    print("Division par zéro impossible.")
+else:
+    print("Résultat :", resultat)
+finally:
+    print("Fin du calcul.")
+</pre><p><code>else</code> s'exécute si aucune exception n'a été levée. <code>finally</code> s'exécute dans tous les cas, ce qui est utile pour terminer proprement une opération.</p>
+<h2>3. Déboguer méthodiquement</h2><ol><li>Lire le message complet et repérer le type d'erreur.</li><li>Identifier la ligne signalée et les valeurs utilisées.</li><li>Reproduire le problème avec un petit exemple.</li><li>Corriger une seule chose à la fois, puis tester à nouveau.</li><li>Ajouter des contrôles pour éviter que le problème se reproduise.</li></ol>
+<h3>Application IoT : sécuriser une mesure de température</h3><pre class="code">
+mesures = [21.5, "indisponible", 38.2, None, 25.0]
+valeurs_valides = []
+for mesure in mesures:
+    try:
+        temperature = float(mesure)
+        valeurs_valides.append(temperature)
+    except (ValueError, TypeError):
+        print("Mesure ignorée :", mesure)
+if valeurs_valides:
+    moyenne = sum(valeurs_valides) / len(valeurs_valides)
+    print("Moyenne valide :", round(moyenne, 1), "°C")
+else:
+    print("Aucune mesure exploitable.")
+</pre>
+<h2>4. À vous de jouer</h2><div class="exo"><h3>Exercice 1 — Conversion sécurisée</h3><p>Demandez une note à l'utilisateur. Si la saisie n'est pas numérique, affichez un message adapté. Sinon, indiquez si la note est valide entre 0 et 20.</p><pre class="code">
+# Complétez le programme
+try:
+    note = float(input("Note sur 20 : "))
+    # Ajoutez ici le contrôle de l'intervalle
+except ValueError:
+    print("Saisissez un nombre, par exemple 14.5.")
+</pre></div><div class="quiz" data-indice="ValueError signale une valeur qui ne peut pas être convertie dans le type demandé."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Quelle exception est adaptée à int("bonjour") ?</p><button>ZeroDivisionError</button><button data-ok>ValueError</button><button>FileNotFoundError</button></div>
+<div class="retenir">Une exception est un événement qui perturbe le déroulement normal du programme. <code>try</code>, <code>except</code>, <code>else</code> et <code>finally</code> permettent de prévoir une réaction claire.</div><div class="nav"><a href="chapitre-06.html">← Chapitre précédent : 6</a><a href="chapitre-08.html">Chapitre suivant : 8 →</a></div></main><script src="course.js"></script></body></html>

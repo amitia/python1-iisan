@@ -1,0 +1,209 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 1 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 1 · 4 h</span><h1>Introduction à la programmation et à Python</h1>
+<p>Bienvenue ! Ce cours part de zéro. Vous n'avez <b>pas besoin</b> de savoir programmer : chaque idée est expliquée simplement, puis illustrée par un exemple de la vie courante. Partout où vous voyez un éditeur noir, vous pouvez <b>modifier le code et cliquer sur « Exécuter »</b>.</p>
+
+<h2>1. Python : d'où vient-il et pourquoi l'apprendre ?</h2>
+<div class="def">Python est un langage de programmation créé par Guido van Rossum (Pays-Bas) à la fin des années 1980 et publié en 1991. Il est libre (open source), de haut niveau et utilisable sur presque tous les systèmes.</div>
+<div class="cest">apprendre une langue facile à lire. Python ressemble à de l'anglais simple, alors que d'autres langages ressemblent à des formules compliquées.</div>
+<p>Son nom ne vient pas du serpent mais de la série comique <i>Monty Python</i> : l'idée est que <b>programmer doit être un plaisir</b>.</p>
+
+<h3>Ses grandes qualités</h3>
+<table><tr><th>Qualité</th><th>Définition courte</th><th>C'est-à-dire…</th></tr>
+<tr><td>Simple</td><td>Syntaxe claire, peu de mots-clés</td><td>On lit un programme presque comme une phrase</td></tr>
+<tr><td>Portable</td><td>Fonctionne sous Windows, Mac, Linux</td><td>Comme un fichier PDF qui s'ouvre partout</td></tr>
+<tr><td>Libre et gratuit</td><td>Open source</td><td>Une recette de cuisine offerte à tout le monde</td></tr>
+<tr><td>Typage dynamique</td><td>Python devine le type d'une donnée</td><td>Vous posez un objet sur la table sans avoir à annoncer « ceci est un verre »</td></tr>
+<tr><td>Bibliothèque riche</td><td>Des milliers d'outils déjà prêts</td><td>Une boîte de Lego : on assemble des pièces existantes</td></tr>
+<tr><td>Orienté objet</td><td>Le code se réutilise</td><td>On fabrique un moule et on fait autant de gâteaux qu'on veut</td></tr></table>
+
+<h3>À quoi sert Python ?</h3>
+<figure><svg viewBox="0 0 640 200" width="640" role="img" aria-label="Domaines d'utilisation de Python">
+<g stroke="#9bb" stroke-width="2"><line x1="276" y1="100" x2="150" y2="50"/><line x1="276" y1="100" x2="150" y2="150"/><line x1="364" y1="100" x2="490" y2="50"/><line x1="364" y1="100" x2="490" y2="150"/></g>
+<circle cx="320" cy="100" r="46" fill="#306998"/><text x="320" y="98" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Python</text><text x="320" y="122" text-anchor="middle" font-size="20">🐍</text>
+<g font-size="14" text-anchor="middle" font-weight="600">
+<rect x="60" y="28" width="180" height="44" rx="10" fill="#e8f1fb" stroke="#306998"/><text x="150" y="55">🌐 Sites web</text>
+<rect x="60" y="128" width="180" height="44" rx="10" fill="#e8f1fb" stroke="#306998"/><text x="150" y="155">📊 Analyse de données</text>
+<rect x="400" y="28" width="180" height="44" rx="10" fill="#fff8dc" stroke="#e0a800"/><text x="490" y="55">🤖 Intelligence artificielle</text>
+<rect x="400" y="128" width="180" height="44" rx="10" fill="#fff8dc" stroke="#e0a800"/><text x="490" y="155">📡 Objets connectés (IoT)</text></g></svg>
+<figcaption>Python est « universel » : il n'est pas réservé à un seul domaine.</figcaption></figure>
+<table><tr><th>Domaine</th><th>Exemples d'utilisation</th></tr>
+<tr><td>IoT</td><td>Lire des capteurs, traiter des mesures, automatiser des appareils</td></tr>
+<tr><td>Intelligence artificielle</td><td>Préparer des données, entraîner des modèles, traiter du texte et des images</td></tr>
+<tr><td>Data Analytics</td><td>Nettoyer, explorer et visualiser des données (pandas, NumPy, Matplotlib)</td></tr>
+<tr><td>Web et automatisation</td><td>Sites web (Django, Flask), scripts, tâches répétitives</td></tr></table>
+<div class="retenir">Python est un excellent langage pour apprendre et pour créer rapidement des prototypes. Mais le meilleur outil dépend toujours du projet.</div>
+<div class="quiz" data-indice="Pensez à la série comique."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>D'où vient le nom « Python » ?</p><button>Du serpent</button><button data-ok>De la série Monty Python</button><button>D'un mathématicien</button></div>
+
+<h2>2. Programmer, c'est quoi ?</h2>
+<div class="def">L'informatique est la science du traitement automatique de l'information par des machines. <b>Programmer</b>, c'est écrire des instructions précises pour qu'un ordinateur réalise une tâche.</div>
+<div class="cest">donner une liste de consignes à un robot très obéissant mais très bête : il fait exactement ce que vous écrivez, ni plus, ni moins.</div>
+
+<h3>L'algorithme</h3>
+<div class="def">Un algorithme est une suite d'instructions simples, exécutées dans un ordre précis, pour résoudre un problème.</div>
+<div class="cest">une recette de cuisine. Les ingrédients sont les données, les étapes sont les instructions, le plat est le résultat.</div>
+<div class="def">Un programme est la traduction d'un algorithme dans un langage compréhensible par l'ordinateur.</div>
+<div class="cest">écrire votre recette en français pour un cuisinier français, ou en anglais pour un cuisinier anglais : la recette est la même, seule la langue change.</div>
+
+<figure><svg viewBox="0 0 640 230" width="640" role="img" aria-label="Étapes de résolution d'un problème">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<g font-size="16" font-weight="700" text-anchor="middle" fill="#fff"><rect x="10" y="20" width="130" height="60" rx="12" fill="#f0a500"/><text x="75" y="56">Problème</text>
+<rect x="250" y="20" width="140" height="60" rx="12" fill="#d64545"/><text x="320" y="56">Algorithme</text>
+<rect x="500" y="20" width="130" height="60" rx="12" fill="#263238"/><text x="565" y="56">Programme</text>
+<rect x="250" y="150" width="140" height="60" rx="12" fill="#4a7ab5"/><text x="320" y="186">Résultat</text></g>
+<g stroke="#444" stroke-width="3" fill="none" marker-end="url(#a1)" class="pulse"><line x1="142" y1="50" x2="246" y2="50"/><line x1="392" y1="50" x2="496" y2="50"/><path d="M565 82 V180 H394"/></g>
+<g font-size="13" fill="#444" text-anchor="middle"><text x="194" y="40">Analyse</text><text x="444" y="40">Traduction</text><text x="480" y="170">Exécution</text></g></svg>
+<figcaption>Les 4 étapes pour résoudre un problème avec un ordinateur.</figcaption></figure>
+<div class="cest">un trajet : vous avez un problème (« aller à l'école »), vous choisissez l'itinéraire (algorithme), vous le décrivez au GPS (programme) et vous arrivez (résultat).</div>
+
+<h3>Exemple : additionner 10 et 5</h3>
+<p>Étapes : 1) commencer, 2) prendre le premier nombre, 3) prendre le second, 4) les additionner, 5) afficher le résultat, 6) terminer. En pseudo-code, puis en Python :</p>
+<table><tr><th>Pseudo-code (algorithme)</th><th>Python (programme)</th></tr><tr><td><code>A ← 10</code><br><code>B ← 5</code><br><code>SOMME ← A + B</code><br><code>AFFICHER SOMME</code></td><td><code>a = 10</code><br><code>b = 5</code><br><code>somme = a + b</code><br><code>print(somme)</code></td></tr></table>
+<pre class="code">
+a = 10
+b = 5
+somme = a + b
+print(somme)
+</pre>
+<p><b>À vous :</b> changez <code>10</code> en <code>250</code> et cliquez sur Exécuter.</p>
+
+<h3>Constantes et variables</h3>
+<div class="def">Une <b>variable</b> est une donnée dont la valeur peut changer pendant le programme. Une <b>constante</b> est une donnée qui ne change jamais.</div>
+<div class="cest">une boîte avec une étiquette. L'étiquette est le nom, le contenu est la valeur. Vous pouvez remplacer le contenu d'une boîte (variable), mais le nombre de mois dans l'année reste 12 (constante).</div>
+<figure><svg viewBox="0 0 560 150" width="560" role="img" aria-label="Une variable est une boîte étiquetée">
+<g font-size="15" text-anchor="middle" font-weight="700"><rect x="40" y="40" width="130" height="80" rx="8" fill="#ffd43b" stroke="#c9a400" stroke-width="3"/><text x="105" y="88" font-size="30">12</text><rect x="55" y="12" width="100" height="26" rx="5" fill="#fff" stroke="#333"/><text x="105" y="31">nbr_mois</text><text x="105" y="142" fill="#555">constante</text>
+<rect x="250" y="40" width="130" height="80" rx="8" fill="#9ed0ff" stroke="#306998" stroke-width="3"/><text x="315" y="88" font-size="30">14.5</text><rect x="265" y="12" width="100" height="26" rx="5" fill="#fff" stroke="#333"/><text x="315" y="31">note</text><text x="315" y="142" fill="#555">variable</text>
+<path d="M395 80 H455" stroke="#444" stroke-width="3" marker-end="url(#a1)"/><rect x="460" y="40" width="90" height="80" rx="8" fill="#9ed0ff" stroke="#306998" stroke-width="3" stroke-dasharray="6"/><text x="505" y="88" font-size="28">16</text><text x="425" y="70" font-size="12" fill="#555">change</text></g></svg>
+<figcaption>La variable « note » peut passer de 14.5 à 16 ; la constante « nbr_mois » reste à 12.</figcaption></figure>
+
+<h3>Les types de données de base</h3>
+<table><tr><th>Type</th><th>Exemples</th><th>C'est-à-dire…</th></tr>
+<tr><td>Entier</td><td>-345, 175, 2022</td><td>Un nombre sans virgule (nombre d'élèves)</td></tr>
+<tr><td>Réel</td><td>-158.54, 4.5</td><td>Un nombre avec virgule (une note, un prix)</td></tr>
+<tr><td>Caractère / chaîne</td><td>"A", "Bonjour"</td><td>Du texte, toujours entre guillemets</td></tr>
+<tr><td>Booléen</td><td>Vrai, Faux</td><td>Un interrupteur : allumé ou éteint</td></tr></table>
+
+<h3>Structure d'un algorithme</h3>
+<p>Un algorithme s'écrit en trois parties, comme une recette : <b>l'en-tête</b> (le nom de la recette), <b>la partie déclarative</b> (la liste des ingrédients : variables et constantes) et <b>le corps</b> (les étapes, entre <code>Début</code> et <code>Fin</code>).</p>
+
+<h3>Les 3 grandes structures</h3>
+<figure><svg viewBox="0 0 660 190" width="660" role="img" aria-label="Séquence, condition, boucle">
+<g font-size="14" text-anchor="middle" font-weight="600"><g fill="#e8f1fb" stroke="#306998" stroke-width="2"><rect x="30" y="35" width="130" height="30" rx="6"/><rect x="30" y="85" width="130" height="30" rx="6"/><rect x="30" y="135" width="130" height="30" rx="6"/></g>
+<text x="95" y="55">Action 1</text><text x="95" y="105">Action 2</text><text x="95" y="155">Action 3</text><g stroke="#444" stroke-width="2" marker-end="url(#a1)"><line x1="95" y1="65" x2="95" y2="83"/><line x1="95" y1="115" x2="95" y2="133"/></g><text x="95" y="20" fill="#306998">1. Séquence</text>
+<polygon points="330,30 395,62 330,94 265,62" fill="#fff8dc" stroke="#e0a800" stroke-width="2"/><text x="330" y="66">Condition ?</text><g fill="#e7f7ec" stroke="#2e9e57" stroke-width="2"><rect x="245" y="130" width="80" height="30" rx="6"/><rect x="340" y="130" width="80" height="30" rx="6"/></g><text x="285" y="150">Si OUI</text><text x="380" y="150">Si NON</text><g stroke="#444" stroke-width="2" marker-end="url(#a1)"><path d="M290 80 L285 128"/><path d="M370 80 L380 128"/></g><text x="330" y="20" fill="#306998">2. Alternative</text>
+<rect x="500" y="50" width="130" height="30" rx="6" fill="#fde2e0" stroke="#d64545" stroke-width="2"/><text x="565" y="70">Action à répéter</text><rect x="500" y="110" width="130" height="30" rx="6" fill="#fff8dc" stroke="#e0a800" stroke-width="2"/><text x="565" y="130">On continue ?</text><g stroke="#444" stroke-width="2" fill="none" marker-end="url(#a1)"><line x1="565" y1="80" x2="565" y2="108"/><path d="M630 125 H650 V65 H632"/></g><text x="565" y="20" fill="#306998">3. Répétition</text><text x="590" y="170" fill="#555" font-size="12">« Oui » = on recommence</text></g></svg>
+<figcaption>Presque tous les programmes sont faits de ces trois briques.</figcaption></figure>
+<ul><li><b>Séquence</b> : on exécute les instructions l'une après l'autre. <i>C'est comme</i> suivre les étapes d'une recette.</li>
+<li><b>Alternative (si… sinon…)</b> : le programme choisit selon une condition. <i>C'est comme</i> « s'il pleut, je prends un parapluie, sinon non ».</li>
+<li><b>Répétition (boucle)</b> : on refait la même chose plusieurs fois. <i>C'est comme</i> remuer la sauce jusqu'à ce qu'elle épaississe.</li></ul>
+
+<h3>Trois exemples complets</h3>
+<p><b>Exemple 1 — Séquence : le montant d'un achat.</b> Le programme demande le prix et la quantité, puis calcule le total. <i>(Une petite fenêtre vous demandera les valeurs.)</i></p>
+<pre class="code">
+prix = float(input("Prix d'un cahier : "))
+quantite = float(input("Quantité achetée : "))
+total = prix * quantite
+print("Le montant total est :", total, "FCFA")
+</pre>
+<p><b>Exemple 2 — Alternative : admis ou échoué.</b> Admis si la note est supérieure ou égale à 10.</p>
+<pre class="code">
+note = float(input("Entrez votre note sur 20 : "))
+if note >= 10:
+    print("Félicitations, vous êtes admis")
+else:
+    print("Désolé, vous avez échoué")
+</pre>
+<p><b>Exemple 3 — Boucle : la consommation Internet sur 5 jours.</b></p>
+<pre class="code">
+total = 0
+for jour in range(1, 6):
+    conso = float(input("Consommation du jour " + str(jour) + " en Mo : "))
+    total = total + conso
+print("La consommation totale est :", total, "Mo")
+</pre>
+<div class="attention">En Python, les lignes <b>décalées vers la droite</b> (l'indentation) font partie du programme : elles indiquent ce qui est « à l'intérieur » du <code>if</code> ou de la boucle.</div>
+
+<h2>3. Comment l'ordinateur comprend-il nos instructions ?</h2>
+<div class="def">Le seul langage que l'ordinateur comprend vraiment est le <b>langage machine</b> : une longue suite de 0 et de 1 (le système binaire). Un <b>interpréteur</b> ou un <b>compilateur</b> traduit nos programmes dans ce langage.</div>
+<div class="cest">un interprète entre deux personnes qui ne parlent pas la même langue. Vous parlez Python, la machine parle binaire, l'interpréteur fait la traduction.</div>
+<figure><svg viewBox="0 0 640 120" width="640" role="img" aria-label="De Python au binaire">
+<g font-size="15" font-weight="700" text-anchor="middle"><rect x="10" y="30" width="150" height="60" rx="12" fill="#e8f1fb" stroke="#306998" stroke-width="2"/><text x="85" y="55">Vous</text><text x="85" y="76" font-size="12" font-weight="400">print("Salut")</text>
+<rect x="245" y="30" width="150" height="60" rx="12" fill="#ffd43b" stroke="#c9a400" stroke-width="2"/><text x="320" y="55">Interpréteur</text><text x="320" y="76" font-size="12" font-weight="400">le traducteur</text>
+<rect x="480" y="30" width="150" height="60" rx="12" fill="#263238"/><text x="555" y="55" fill="#fff">Machine</text><text x="555" y="76" font-size="12" font-weight="400" fill="#9fe">01001000 01101001</text></g>
+<g stroke="#444" stroke-width="3" marker-end="url(#a1)" class="pulse"><line x1="165" y1="60" x2="240" y2="60"/><line x1="400" y1="60" x2="475" y2="60"/></g></svg></figure>
+
+<h3>Le système binaire</h3>
+<div class="def">Le binaire n'utilise que deux chiffres, 0 et 1. Un <b>bit</b> est un seul 0 ou 1. Un <b>octet</b> est un groupe de 8 bits.</div>
+<div class="cest">un interrupteur : éteint (0) ou allumé (1). Avec 8 interrupteurs, on peut former 256 combinaisons différentes.</div>
+<p><b>Essayez !</b> Cliquez sur les cases pour allumer ou éteindre chaque bit. Chaque position a une valeur : 8, 4, 2, 1.</p>
+<div class="bits"><button>0</button><button>0</button><button>0</button><button>0</button></div>
+<div class="bitres"></div>
+<table><tr><th>Binaire</th><th>1</th><th>0</th><th>1</th><th>1</th></tr><tr><td>Valeur</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></table>
+<p><b>Binaire → décimal :</b> on additionne les valeurs des positions où il y a un 1. Pour 1011 : 8 + 0 + 2 + 1 = <b>11</b>.</p>
+<p><b>Décimal → binaire :</b> on divise par 2 successivement, on note les restes, puis on les lit <b>de bas en haut</b>. Pour 13 : 13÷2 = 6 reste <b>1</b> ; 6÷2 = 3 reste <b>0</b> ; 3÷2 = 1 reste <b>1</b> ; 1÷2 = 0 reste <b>1</b>. Lecture : <b>1101</b>.</p>
+<p>Vérifiez avec Python (il sait convertir lui-même) :</p>
+<pre class="code">
+print(int("1011", 2))   # binaire vers décimal
+print(bin(13))          # décimal vers binaire (0b = préfixe binaire)
+</pre>
+<div class="quiz" data-indice="Additionnez 4 + 1."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Que vaut le nombre binaire 101 en décimal ?</p><button>3</button><button data-ok>5</button><button>7</button></div>
+<div class="exo"><h3>✍️ Exercices</h3><p>1) Convertir en décimal : 101, 110, 1111, 1001. &nbsp; 2) Convertir en binaire : 5, 7, 10, 15. <i>Vérifiez vos réponses dans l'éditeur ci-dessus avec <code>int("101", 2)</code> et <code>bin(5)</code>.</i></p></div>
+
+<h3>Logique booléenne : vrai ou faux</h3>
+<div class="def">Un booléen n'a que deux valeurs possibles : <code>True</code> (vrai) et <code>False</code> (faux). Il sert à répondre à une question par oui ou non.</div>
+<div class="cest">un feu rouge/vert : il n'y a pas de « peut-être ».</div>
+<table><tr><th>Opérateur</th><th>Règle</th><th>C'est-à-dire…</th></tr>
+<tr><td><code>not</code> (NON)</td><td>Inverse la valeur</td><td>« Il ne pleut pas »</td></tr>
+<tr><td><code>and</code> (ET)</td><td>Vrai seulement si les <b>deux</b> sont vrais</td><td>« J'ai faim ET il y a du pain »</td></tr>
+<tr><td><code>or</code> (OU)</td><td>Vrai si <b>au moins un</b> est vrai</td><td>« Je prends le bus OU le taxi »</td></tr></table>
+<table><tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th></tr><tr><td>Faux</td><td>Faux</td><td>Faux</td><td>Faux</td></tr><tr><td>Faux</td><td>Vrai</td><td>Faux</td><td>Vrai</td></tr><tr><td>Vrai</td><td>Faux</td><td>Faux</td><td>Vrai</td></tr><tr><td>Vrai</td><td>Vrai</td><td>Vrai</td><td>Vrai</td></tr></table>
+<pre class="code">
+temperature = 38
+seuil = 35
+temperature_elevee = temperature > seuil
+print(temperature_elevee)        # True
+
+systeme_active = True
+alarme = systeme_active and temperature_elevee
+print(alarme)                    # True
+</pre>
+<p><b>À vous :</b> mettez la température à <code>20</code> et regardez l'alarme.</p>
+
+<h2>4. Installer Python sur son ordinateur</h2>
+<p>Pour ce cours, vous pouvez déjà coder dans les éditeurs de cette page. Pour programmer sur votre ordinateur :</p>
+<ol><li>Allez sur <b>python.org/downloads</b> et cliquez sur le bouton « Download Python ».</li>
+<li>Lancez le fichier téléchargé. <b>Cochez « Add Python to PATH »</b> (ou « Add Python to environment variables ») avant d'installer.</li>
+<li>Installez aussi un éditeur de code, par exemple <b>VS Code</b> (gratuit), ou utilisez IDLE, déjà fourni avec Python.</li></ol>
+<div class="cest">installer une cuisine avant de faire la recette : Python est la cuisine, l'éditeur est votre plan de travail.</div>
+<p><b>Sur Mac et Linux :</b> Python 3 s'installe depuis python.org/downloads/mac-osx, ou avec <code>sudo apt install python3</code> sous Debian/Ubuntu. Vérifiez avec <code>python3 -V</code>.</p>
+<h3>Trois façons de lancer Python</h3>
+<table><tr><th>Méthode</th><th>Comment</th><th>C'est-à-dire…</th></tr>
+<tr><td>Mode interactif</td><td>Taper <code>python</code> dans un terminal, puis une ligne à la fois</td><td>Une conversation : question, réponse immédiate</td></tr>
+<tr><td>Un script</td><td>Écrire un fichier <code>essai.py</code>, puis <code>python essai.py</code></td><td>Une lettre complète que l'on envoie d'un coup</td></tr>
+<tr><td>Un éditeur (IDE)</td><td>IDLE, VS Code, PyCharm… avec bouton « Exécuter »</td><td>Un bureau bien équipé avec tous les outils</td></tr></table>
+
+<h2>5. Votre premier programme</h2>
+<div class="def">La fonction <code>print()</code> affiche un message à l'écran.</div>
+<div class="cest">un haut-parleur : vous lui donnez un texte, il le dit à voix haute.</div>
+<pre class="code">
+print("Bonjour à toutes et à tous !")
+print("Bienvenue dans le cours de Python.")
+</pre>
+<p><b>À vous :</b> remplacez le message par votre prénom, puis cliquez sur Exécuter. Félicitations, vous programmez !</p>
+<h3>Les commentaires</h3>
+<div class="def">Un commentaire est une note pour les humains. Il commence par <code>#</code> et Python l'ignore.</div>
+<div class="cest">un post-it collé sur une recette : il aide à comprendre, mais on ne le « cuisine » pas.</div>
+<pre class="code">
+# Mon premier programme Python
+print("Je découvre la programmation")
+
+# Calcul d'une somme
+print(7 + 5)
+</pre>
+<h3>Texte ou calcul ?</h3>
+<p>Les guillemets disent à Python : « ceci est du texte, ne le calcule pas ».</p>
+<pre class="code">
+print("2 + 3")   # affiche le texte 2 + 3
+print(2 + 3)     # calcule, puis affiche 5
+</pre>
+<div class="quiz" data-indice="Les guillemets transforment tout en texte."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Que fait <code>print("4 + 4")</code> ?</p><button data-ok>Affiche 4 + 4</button><button>Affiche 8</button><button>Provoque une erreur</button></div>
+<div class="retenir">Python = langage simple et libre. Un programme est un algorithme traduit pour l'ordinateur. Les variables sont des boîtes étiquetées. Le binaire est le langage de la machine. <code>print()</code> affiche, <code>#</code> commente.</div>
+<div class="nav"><span class="nav-start">Début du parcours</span><a href="chapitre-02.html">Chapitre suivant : 2 →</a></div></main><script src="course.js"></script></body></html>

@@ -1,0 +1,201 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 6 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 6 · 4 h</span><h1>Manipulation des fichiers</h1>
+<p>Jusqu'ici, tout ce que nos programmes calculaient disparaissait dès qu'ils s'arrêtaient. Or un capteur IoT doit <b>garder un historique</b> de ses mesures, un projet d'IA doit <b>charger un jeu de données</b>, et une analyse doit <b>sauvegarder ses résultats</b>. Pour cela, on lit et on écrit dans des <b>fichiers</b>.</p>
+
+<div class="attention"><b>Dans ce cours en ligne</b>, les fichiers sont créés dans une mémoire virtuelle du navigateur : ils restent tant que vous ne rechargez pas la page. Le code est <b>exactement le même</b> sur votre ordinateur, où les fichiers seront de vrais fichiers. Exécutez les blocs <b>dans l'ordre</b>, car certains lisent les fichiers créés par les précédents.</div>
+
+<h2>1. Pourquoi des fichiers ?</h2>
+<div class="def">Un <b>fichier</b> est un espace de stockage durable, sur le disque, identifié par un nom. Les variables, elles, vivent dans la mémoire vive et disparaissent à l'arrêt du programme.</div>
+<div class="cest">la différence entre un <b>tableau blanc</b> (variables : pratique, mais on l'efface) et un <b>cahier</b> (fichier : on écrit, on ferme, on le retrouve demain).</div>
+<figure><svg viewBox="0 0 640 170" width="640" role="img" aria-label="Programme, mémoire et fichier">
+<defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<g font-size="15" font-weight="700" text-anchor="middle"><rect x="20" y="40" width="170" height="80" rx="12" fill="#fff8dc" stroke="#e0a800" stroke-width="2"/><text x="105" y="75">Programme</text><text x="105" y="98" font-size="12" font-weight="400">variables (temporaires)</text>
+<rect x="440" y="40" width="180" height="80" rx="12" fill="#e7f7ec" stroke="#2e9e57" stroke-width="2"/><text x="530" y="75">📄 releves.txt</text><text x="530" y="98" font-size="12" font-weight="400">fichier (durable)</text></g>
+<g stroke="#444" stroke-width="3" marker-end="url(#a6)"><path d="M195 62 H435"/><path d="M435 100 H195"/></g>
+<g font-size="13" fill="#555" text-anchor="middle"><text x="315" y="52">écrire : write()</text><text x="315" y="124">lire : read()</text></g>
+<circle cy="62" r="7" fill="#306998"><animate attributeName="cx" values="195;435" dur="2.4s" repeatCount="indefinite"/></circle><circle cy="100" r="7" fill="#d64545"><animate attributeName="cx" values="435;195" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle></svg>
+<figcaption>Les données voyagent dans les deux sens : programme → fichier (écriture), fichier → programme (lecture).</figcaption></figure>
+
+<h2>2. Ouvrir, écrire, lire un fichier texte</h2>
+<div class="def">La fonction <code>open(nom, mode)</code> ouvre un fichier. Le <b>mode</b> dit ce qu'on veut en faire.</div>
+<table><tr><th>Mode</th><th>Signification</th><th>C'est-à-dire…</th></tr>
+<tr><td><code>"r"</code></td><td>Lecture (read)</td><td>Ouvrir le cahier pour le lire</td></tr>
+<tr><td><code>"w"</code></td><td>Écriture (write) : <b>efface</b> l'ancien contenu</td><td>Prendre un cahier neuf</td></tr>
+<tr><td><code>"a"</code></td><td>Ajout (append) à la fin</td><td>Ajouter une page à la fin du cahier</td></tr></table>
+<div class="cest"><code>with open(...)</code> est comme ouvrir un cahier avec la garantie qu'il sera <b>refermé automatiquement</b> à la fin, même s'il y a un problème.</div>
+<h3>IoT : écrire un journal de mesures</h3>
+<pre class="code">
+mesures = [21.5, 22.0, 23.4, 24.1]
+
+with open("releves.txt", "w") as f:        # "w" : on crée le fichier
+    for m in mesures:
+        f.write(str(m) + "\n")             # \n = retour à la ligne
+
+print("Fichier écrit !")
+</pre>
+<h3>Lire le fichier</h3>
+<pre class="code">
+with open("releves.txt", "r") as f:
+    contenu = f.read()                     # tout le texte d'un coup
+print(contenu)
+
+with open("releves.txt") as f:             # "r" est le mode par défaut
+    for ligne in f:                        # ligne par ligne
+        print("Mesure lue :", float(ligne.strip()))
+</pre>
+<p><code>strip()</code> enlève le retour à la ligne invisible à la fin de chaque ligne.</p>
+<h3>Ajouter sans effacer</h3>
+<pre class="code">
+with open("releves.txt", "a") as f:
+    f.write("25.3\n")
+
+with open("releves.txt") as f:
+    valeurs = [float(l) for l in f]
+print(valeurs, "→ moyenne", round(sum(valeurs) / len(valeurs), 2))
+</pre>
+<div class="attention">Le mode <code>"w"</code> <b>efface</b> tout ce qui existait. Pour conserver l'historique, utilisez <code>"a"</code>.</div>
+<div class="quiz" data-indice="On veut garder les anciennes lignes et en ajouter."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Quel mode permet d'ajouter une ligne sans effacer le fichier ?</p><button>"r"</button><button>"w"</button><button data-ok>"a"</button></div>
+
+<h2>3. Les fichiers CSV : le format des tableaux</h2>
+<div class="def">Un fichier <b>CSV</b> est un tableau écrit en texte : une ligne par enregistrement, les colonnes séparées par des virgules (ou des points-virgules). Excel et les outils d'analyse savent l'ouvrir.</div>
+<div class="cest">un tableau Excel « aplati » dans un fichier texte : chaque ligne est une ligne du tableau, chaque virgule marque un changement de colonne.</div>
+<figure><svg viewBox="0 0 600 150" width="600" role="img" aria-label="CSV et tableau">
+<g font-size="13" text-anchor="middle"><rect x="10" y="20" width="250" height="110" rx="8" fill="#263238"/><g font-family="Consolas,monospace" fill="#e8f0f2" text-anchor="start"><text x="25" y="48">capteur,heure,temp</text><text x="25" y="72">T1,08:00,21.5</text><text x="25" y="96">T1,09:00,23.4</text><text x="25" y="120">T2,08:00,36.2</text></g>
+<path d="M270 75 H330" stroke="#444" stroke-width="3" marker-end="url(#a6)"><animate attributeName="stroke-dasharray" values="0 60;60 0" dur="1.5s" repeatCount="indefinite"/></path>
+<g stroke="#9bb"><rect x="340" y="25" width="75" height="26" fill="#306998"/><rect x="415" y="25" width="75" height="26" fill="#306998"/><rect x="490" y="25" width="75" height="26" fill="#306998"/>
+<rect x="340" y="51" width="75" height="26" fill="#fff"/><rect x="415" y="51" width="75" height="26" fill="#fff"/><rect x="490" y="51" width="75" height="26" fill="#fff"/><rect x="340" y="77" width="75" height="26" fill="#fff"/><rect x="415" y="77" width="75" height="26" fill="#fff"/><rect x="490" y="77" width="75" height="26" fill="#fff"/><rect x="340" y="103" width="75" height="26" fill="#fff"/><rect x="415" y="103" width="75" height="26" fill="#fff"/><rect x="490" y="103" width="75" height="26" fill="#fff"/></g>
+<g font-weight="700" fill="#fff"><text x="377" y="43">capteur</text><text x="452" y="43">heure</text><text x="527" y="43">temp</text></g><g><text x="377" y="69">T1</text><text x="452" y="69">08:00</text><text x="527" y="69">21.5</text><text x="377" y="95">T1</text><text x="452" y="95">09:00</text><text x="527" y="95">23.4</text><text x="377" y="121">T2</text><text x="452" y="121">08:00</text><text x="527" y="121">36.2</text></g></g></svg></figure>
+<h3>Data-Analyse : créer puis analyser un CSV</h3>
+<pre class="code">
+import csv
+
+lignes = [
+    ["capteur", "heure", "temp"],
+    ["T1", "08:00", 21.5],
+    ["T1", "09:00", 23.4],
+    ["T2", "08:00", 36.2],
+    ["T2", "09:00", 37.8],
+]
+with open("mesures.csv", "w", newline="") as f:
+    csv.writer(f).writerows(lignes)
+print("mesures.csv créé")
+</pre>
+<pre class="code">
+import csv
+
+with open("mesures.csv") as f:
+    for ligne in csv.DictReader(f):           # chaque ligne devient un dictionnaire
+        print(ligne["capteur"], ligne["heure"], ligne["temp"])
+</pre>
+<h3>Calculer une moyenne par capteur</h3>
+<pre class="code">
+import csv
+
+par_capteur = {}                              # dictionnaire : capteur → liste de températures
+with open("mesures.csv") as f:
+    for ligne in csv.DictReader(f):
+        par_capteur.setdefault(ligne["capteur"], []).append(float(ligne["temp"]))
+
+for nom, temps in par_capteur.items():
+    print(nom, "→ moyenne", round(sum(temps) / len(temps), 1), "°C")
+</pre>
+<div class="cest">trier des courriers par destinataire : chaque lettre (ligne) est posée dans la pile (liste) de son capteur, puis on compte chaque pile.</div>
+<div class="quiz" data-indice="CSV = tableau en texte avec séparateurs."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Un fichier CSV sert surtout à stocker :</p><button>Une image</button><button data-ok>Un tableau de données</button><button>Un programme</button></div>
+
+<h2>4. Les fichiers JSON : données structurées</h2>
+<div class="def"><b>JSON</b> est un format texte qui ressemble à un dictionnaire Python. Il sert à sauvegarder des configurations, des paramètres ou à échanger des données entre appareils (IoT) et services web.</div>
+<div class="cest">une fiche d'identité complète pliée dans une enveloppe : on peut l'envoyer, puis la rouvrir et retrouver tous les champs.</div>
+<pre class="code">
+import json
+
+config = {
+    "capteur": "TEMP-07",
+    "seuil_alerte": 35,
+    "actif": True,
+    "modele_ia": {"nom": "classifieur", "taux_apprentissage": 0.01}
+}
+
+with open("config.json", "w") as f:
+    json.dump(config, f, indent=2)          # sauvegarder
+
+with open("config.json") as f:
+    lu = json.load(f)                       # relire
+print(lu["modele_ia"]["taux_apprentissage"])
+print(open("config.json").read())
+</pre>
+<table><tr><th>Format</th><th>Quand l'utiliser ?</th></tr><tr><td>Texte (.txt)</td><td>Journaux, notes, lignes simples</td></tr><tr><td>CSV</td><td>Tableaux, jeux de données pour l'analyse et l'IA</td></tr><tr><td>JSON</td><td>Configurations, données imbriquées, échanges entre systèmes</td></tr></table>
+
+<h2>5. Gérer les répertoires (dossiers)</h2>
+<div class="def">Le module <code>os</code> permet de créer, lister et vérifier des fichiers et des dossiers.</div>
+<div class="cest">l'armoire d'un bureau : des tiroirs (dossiers) qui contiennent des dossiers suspendus et des feuilles (fichiers).</div>
+<pre class="code">
+import os
+
+os.makedirs("donnees/2026", exist_ok=True)     # créer un dossier (et ses parents)
+chemin = os.path.join("donnees", "2026", "note.txt")   # construire un chemin
+with open(chemin, "w") as f:
+    f.write("Test")
+
+print("Existe ?", os.path.exists(chemin))
+print("Dans le dossier courant :", sorted(os.listdir(".")))
+print("Dans donnees/2026 :", os.listdir("donnees/2026"))
+print("Taille :", os.path.getsize(chemin), "octets")
+</pre>
+<table><tr><th>Instruction</th><th>Rôle</th></tr><tr><td><code>os.listdir(dossier)</code></td><td>Liste le contenu</td></tr><tr><td><code>os.path.exists(chemin)</code></td><td>Vérifie qu'un fichier existe</td></tr><tr><td><code>os.makedirs(dossier)</code></td><td>Crée un dossier</td></tr><tr><td><code>os.remove(fichier)</code></td><td>Supprime un fichier</td></tr><tr><td><code>os.path.join(a, b)</code></td><td>Assemble un chemin proprement</td></tr></table>
+
+<h2>6. Quand le fichier n'existe pas</h2>
+<p>Ouvrir un fichier qui n'existe pas provoque une erreur. On vérifie avant (ou on gère l'erreur, voir chapitre 7).</p>
+<pre class="code">
+import os
+
+nom = "inconnu.txt"
+if os.path.exists(nom):
+    print(open(nom).read())
+else:
+    print("Le fichier", nom, "est introuvable")
+</pre>
+
+<h2>7. Le grand schéma : traiter des données stockées</h2>
+<p>Presque tous les projets de Data-Analyse, d'IA ou d'IoT suivent le même chemin :</p>
+<figure><svg viewBox="0 0 680 150" width="680" role="img" aria-label="Chaîne de traitement des données">
+<g font-size="14" font-weight="700" text-anchor="middle"><g stroke-width="2"><rect x="10" y="40" width="110" height="60" rx="10" fill="#e8f1fb" stroke="#306998"/><rect x="150" y="40" width="110" height="60" rx="10" fill="#fff8dc" stroke="#e0a800"/><rect x="290" y="40" width="110" height="60" rx="10" fill="#e7f7ec" stroke="#2e9e57"/><rect x="430" y="40" width="110" height="60" rx="10" fill="#fde2e0" stroke="#d64545"/><rect x="570" y="40" width="100" height="60" rx="10" fill="#ede7f6" stroke="#7e57c2"/></g>
+<text x="65" y="68">1. Lire</text><text x="65" y="88" font-size="11" font-weight="400">CSV, capteurs</text><text x="205" y="68">2. Nettoyer</text><text x="205" y="88" font-size="11" font-weight="400">erreurs, vides</text><text x="345" y="68">3. Analyser</text><text x="345" y="88" font-size="11" font-weight="400">moyenne, IA</text><text x="485" y="68">4. Résultat</text><text x="485" y="88" font-size="11" font-weight="400">alertes, graphes</text><text x="620" y="68">5. Sauver</text><text x="620" y="88" font-size="11" font-weight="400">rapport</text></g>
+<g stroke="#444" stroke-width="2" marker-end="url(#a6)"><path d="M122 70 H146"/><path d="M262 70 H286"/><path d="M402 70 H426"/><path d="M542 70 H566"/></g>
+<circle cy="125" r="8" fill="#306998"><animate attributeName="cx" values="30;640" dur="5s" repeatCount="indefinite"/></circle><line x1="30" y1="125" x2="640" y2="125" stroke="#cfd8e3" stroke-dasharray="4"/></svg>
+<figcaption>Les données avancent d'étape en étape, de la lecture jusqu'au rapport final.</figcaption></figure>
+<h3>Mini-projet : détecter les capteurs en alerte et sauvegarder un rapport</h3>
+<pre class="code">
+import csv, json
+
+# 1. Lire
+with open("mesures.csv") as f:
+    lignes = list(csv.DictReader(f))
+
+# 2. Nettoyer : convertir les textes en nombres
+for l in lignes:
+    l["temp"] = float(l["temp"])
+
+# 3. Analyser
+SEUIL = 35
+en_alerte = sorted({l["capteur"] for l in lignes if l["temp"] > SEUIL})
+moyenne = round(sum(l["temp"] for l in lignes) / len(lignes), 1)
+
+# 4-5. Résultat et sauvegarde
+rapport = {"moyenne_generale": moyenne, "capteurs_en_alerte": en_alerte}
+with open("rapport.json", "w") as f:
+    json.dump(rapport, f, indent=2)
+
+print(open("rapport.json").read())
+</pre>
+<div class="exo"><h3>✍️ Exercices</h3>
+<p><b>1. IoT.</b> Écrivez dans <code>journal.txt</code> trois lignes de la forme « 08:00 - 22.5 », puis relisez le fichier et affichez chaque ligne.</p>
+<pre class="code">
+# écrivez la suite ici
+</pre>
+<p><b>2. Data.</b> À partir de <code>mesures.csv</code>, affichez la température la plus élevée et le capteur concerné.</p>
+<pre class="code">
+import csv
+# écrivez la suite ici
+</pre>
+<p><b>3. IA.</b> Sauvegardez dans <code>parametres.json</code> un dictionnaire avec <code>epoques</code> = 50 et <code>taux</code> = 0.01, puis rechargez-le et affichez <code>epoques</code>.</p></div>
+<div class="retenir"><code>with open(nom, mode)</code> ouvre en sécurité : <code>"r"</code> lire, <code>"w"</code> écrire (efface), <code>"a"</code> ajouter. CSV pour les tableaux, JSON pour les données structurées. <code>os</code> gère les dossiers. Le trajet classique : lire → nettoyer → analyser → sauver.</div>
+<div class="nav"><a href="chapitre-05.html">← Chapitre précédent : 5</a><a href="chapitre-07.html">Chapitre suivant : 7 →</a></div></main><script src="course.js"></script></body></html>

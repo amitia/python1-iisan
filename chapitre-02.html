@@ -1,0 +1,146 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 2 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 2 · 4 h</span><h1>Variables et types de données</h1>
+<p>Dans ce chapitre, vous apprenez à <b>mémoriser des informations</b> (un nom, une note, un prix) et à faire des calculs avec elles. C'est la base de tout programme.</p>
+
+<h2>1. Déclaration et affectation</h2>
+<div class="def">Une <b>variable</b> est un nom qui désigne une valeur gardée en mémoire. <b>Affecter</b>, c'est donner une valeur à une variable avec le signe <code>=</code>.</div>
+<div class="cest">coller une étiquette sur une boîte et mettre quelque chose dedans. <code>age = 20</code> se lit : « la boîte nommée <i>age</i> contient 20 ».</div>
+<figure><svg viewBox="0 0 600 150" width="600" role="img" aria-label="Affectation d'une variable">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<g font-size="18" font-weight="700" text-anchor="middle"><rect x="20" y="50" width="200" height="50" rx="10" fill="#263238"/><text x="120" y="82" fill="#ffd43b" font-family="Consolas,monospace">age = 20</text>
+<path d="M225 75 H315" stroke="#444" stroke-width="3" marker-end="url(#a2)" class="pulse"/>
+<rect x="330" y="30" width="110" height="26" rx="5" fill="#fff" stroke="#333"/><text x="385" y="49" font-size="15">age</text><rect x="320" y="58" width="130" height="70" rx="8" fill="#9ed0ff" stroke="#306998" stroke-width="3"/><text x="385" y="105" font-size="30">20</text></g>
+<text x="500" y="80" font-size="13" fill="#555">la mémoire</text><text x="500" y="98" font-size="13" fill="#555">de l'ordinateur</text></svg>
+<figcaption>Le signe « = » ne veut pas dire « égal » en maths : il veut dire « range dans la boîte ».</figcaption></figure>
+<pre class="code">
+age = 20
+prenom = "Awa"
+print(prenom, "a", age, "ans")
+
+age = 21          # on remplace le contenu de la boîte
+print(prenom, "a maintenant", age, "ans")
+</pre>
+<p><b>À vous :</b> mettez votre prénom et votre âge, puis exécutez.</p>
+<div class="retenir">En Python, on n'a pas besoin de « déclarer » le type : on écrit directement <code>nom = valeur</code>.</div>
+<h3>Les règles pour choisir un nom</h3>
+<ul><li>Lettres, chiffres et <code>_</code> uniquement, sans espace. Exemple : <code>note_finale</code>.</li>
+<li>Il ne commence <b>pas</b> par un chiffre : <code>2note</code> est interdit.</li>
+<li>Majuscules et minuscules sont différentes : <code>Age</code> et <code>age</code> sont deux boîtes différentes.</li>
+<li>On évite les mots réservés de Python (<code>if</code>, <code>for</code>, <code>print</code>…).</li></ul>
+<div class="attention">Choisissez des noms clairs : <code>prix_total</code> se comprend tout de suite, <code>x7</code> non.</div>
+<div class="quiz" data-indice="Un nom ne peut pas commencer par un chiffre ni contenir d'espace."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Quel nom de variable est valide ?</p><button>2note</button><button>ma note</button><button data-ok>ma_note</button></div>
+
+<h2>2. Les types numériques</h2>
+<div class="def">Le <b>type</b> d'une donnée dit de quelle nature elle est. Pour les nombres : <code>int</code> (entier) et <code>float</code> (réel, avec un point décimal).</div>
+<div class="cest">dans un cartable : des cahiers que l'on compte (3 cahiers = entier) et une longueur que l'on mesure (12,5 cm = réel).</div>
+<table><tr><th>Type Python</th><th>Nom</th><th>Exemples</th></tr><tr><td><code>int</code></td><td>Entier</td><td>7, -3, 2026</td></tr><tr><td><code>float</code></td><td>Réel</td><td>3.14, -0.5, 12.0</td></tr><tr><td><code>str</code></td><td>Texte</td><td>"Bonjour"</td></tr><tr><td><code>bool</code></td><td>Booléen</td><td>True, False</td></tr></table>
+<div class="attention">En Python, la virgule décimale s'écrit avec un <b>point</b> : <code>3.5</code> et non <code>3,5</code>.</div>
+<pre class="code">
+nb_cahiers = 3
+prix = 500.0
+print(type(nb_cahiers))
+print(type(prix))
+print(type("Salut"))
+print(type(True))
+</pre>
+<p>La fonction <code>type()</code> vous dit ce qu'il y a dans la boîte.</p>
+
+<h2>3. Les chaînes de caractères</h2>
+<div class="def">Une <b>chaîne de caractères</b> est un texte, écrit entre guillemets <code>" "</code> ou apostrophes <code>' '</code>.</div>
+<div class="cest">un collier de perles : chaque lettre est une perle, et les perles sont rangées dans un ordre précis.</div>
+<figure><svg viewBox="0 0 520 110" width="520" role="img" aria-label="Chaîne de caractères avec positions">
+<g font-family="Consolas,monospace" text-anchor="middle"><g fill="#ffd43b" stroke="#c9a400" stroke-width="2"><rect x="60" y="20" width="60" height="50" rx="6"/><rect x="130" y="20" width="60" height="50" rx="6"/><rect x="200" y="20" width="60" height="50" rx="6"/><rect x="270" y="20" width="60" height="50" rx="6"/><rect x="340" y="20" width="60" height="50" rx="6"/></g>
+<g font-size="28" font-weight="700"><text x="90" y="57">S</text><text x="160" y="57">a</text><text x="230" y="57">l</text><text x="300" y="57">u</text><text x="370" y="57">t</text></g>
+<g font-size="16" fill="#306998"><text x="90" y="92">0</text><text x="160" y="92">1</text><text x="230" y="92">2</text><text x="300" y="92">3</text><text x="370" y="92">4</text></g></g></svg>
+<figcaption>Chaque lettre a un numéro de position. On commence à compter à partir de <b>0</b>.</figcaption></figure>
+<pre class="code">
+mot = "Salut"
+print(mot)
+print(len(mot))        # nombre de lettres
+print(mot[0])          # première lettre
+print(mot[-1])         # dernière lettre
+print(mot.upper())     # en majuscules
+print("Bon" + "jour")  # coller deux textes
+print("ha" * 3)        # répéter un texte
+</pre>
+<h3>Insérer des variables dans un texte</h3>
+<p>Mettez un <code>f</code> devant les guillemets, puis écrivez la variable entre accolades. <i>C'est comme</i> un texte à trous où Python remplit les trous.</p>
+<pre class="code">
+prenom = "Awa"
+note = 15.5
+print(f"{prenom} a obtenu {note}/20")
+</pre>
+
+<h2>4. La conversion de types</h2>
+<div class="def">Convertir, c'est transformer une donnée d'un type en un autre avec <code>int()</code>, <code>float()</code> ou <code>str()</code>.</div>
+<div class="cest">verser de l'eau d'une bouteille dans un verre : c'est la même eau, mais dans un autre récipient.</div>
+<div class="attention"><code>input()</code> renvoie <b>toujours du texte</b>, même si vous tapez un nombre. Pour calculer, il faut convertir.</div>
+<pre class="code">
+reponse = input("Entrez un nombre : ")
+print(type(reponse))           # str : c'est du texte !
+nombre = int(reponse)          # on convertit en entier
+print("Le double est", nombre * 2)
+</pre>
+<figure><svg viewBox="0 0 560 120" width="560" role="img" aria-label="Conversions entre types">
+<g font-size="15" font-weight="700" text-anchor="middle" font-family="Consolas,monospace"><rect x="20" y="40" width="130" height="44" rx="10" fill="#fde2e0" stroke="#d64545" stroke-width="2"/><text x="85" y="68">"12" (str)</text><rect x="215" y="40" width="130" height="44" rx="10" fill="#e8f1fb" stroke="#306998" stroke-width="2"/><text x="280" y="68">12 (int)</text><rect x="410" y="40" width="130" height="44" rx="10" fill="#e7f7ec" stroke="#2e9e57" stroke-width="2"/><text x="475" y="68">12.0 (float)</text></g>
+<g stroke="#444" stroke-width="2" fill="none" marker-end="url(#a2)"><path d="M150 52 H212"/><path d="M345 52 H407"/></g><g font-size="12" fill="#555" text-anchor="middle"><text x="181" y="42">int()</text><text x="376" y="42">float()</text><text x="280" y="108">str() fait le chemin inverse</text></g></svg></figure>
+<pre class="code">
+print(int("12") + 1)        # 13
+print(float("3.5") * 2)     # 7.0
+print("Age : " + str(20))   # on convertit le nombre en texte
+print(int(7.9))             # 7 : la partie décimale est coupée
+</pre>
+<div class="quiz" data-indice="input() donne du texte : '3' + '4' colle les textes."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Si l'utilisateur tape 3 et 4 et qu'on écrit <code>input() + input()</code> sans convertir, on obtient :</p><button>7</button><button data-ok>"34"</button><button>Une erreur</button></div>
+
+<h2>5. Les opérateurs</h2>
+<h3>Opérateurs arithmétiques</h3>
+<div class="def">Ce sont les symboles du calcul.</div>
+<table><tr><th>Opérateur</th><th>Rôle</th><th>Exemple</th><th>Résultat</th></tr>
+<tr><td><code>+</code></td><td>Addition</td><td><code>7 + 2</code></td><td>9</td></tr><tr><td><code>-</code></td><td>Soustraction</td><td><code>7 - 2</code></td><td>5</td></tr>
+<tr><td><code>*</code></td><td>Multiplication</td><td><code>7 * 2</code></td><td>14</td></tr><tr><td><code>/</code></td><td>Division</td><td><code>7 / 2</code></td><td>3.5</td></tr>
+<tr><td><code>//</code></td><td>Division entière</td><td><code>7 // 2</code></td><td>3</td></tr><tr><td><code>%</code></td><td>Reste (modulo)</td><td><code>7 % 2</code></td><td>1</td></tr>
+<tr><td><code>**</code></td><td>Puissance</td><td><code>7 ** 2</code></td><td>49</td></tr></table>
+<div class="cest">partager 7 bonbons entre 2 enfants : chacun en reçoit <b>3</b> (division entière) et il <b>reste 1</b> bonbon (le modulo).</div>
+<pre class="code">
+bonbons = 7
+enfants = 2
+print("Chacun reçoit", bonbons // enfants)
+print("Il en reste", bonbons % enfants)
+print("Moyenne :", (12 + 15 + 9) / 3)
+</pre>
+<div class="retenir">Les priorités sont celles des maths : d'abord les parenthèses, puis <code>**</code>, puis <code>* / // %</code>, enfin <code>+ -</code>. En cas de doute, mettez des parenthèses.</div>
+<div class="quiz" data-indice="17 = 5 × 3 + 2."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Que vaut <code>17 % 5</code> ?</p><button>3</button><button data-ok>2</button><button>3.4</button></div>
+
+<h3>Opérateurs relationnels (de comparaison)</h3>
+<div class="def">Ils comparent deux valeurs et répondent par <code>True</code> ou <code>False</code>.</div>
+<div class="cest">une balance à deux plateaux : elle dit lequel est le plus lourd, ou s'ils sont égaux.</div>
+<table><tr><th>Opérateur</th><th>Signifie</th><th>Exemple</th></tr><tr><td><code>==</code></td><td>égal à</td><td><code>5 == 5</code> → True</td></tr><tr><td><code>!=</code></td><td>différent de</td><td><code>5 != 3</code> → True</td></tr><tr><td><code>&lt;</code> <code>&gt;</code></td><td>plus petit / plus grand</td><td><code>3 &lt; 5</code> → True</td></tr><tr><td><code>&lt;=</code> <code>&gt;=</code></td><td>inférieur ou égal / supérieur ou égal</td><td><code>10 &gt;= 10</code> → True</td></tr></table>
+<div class="attention"><code>=</code> range une valeur dans une boîte ; <code>==</code> <b>compare</b> deux valeurs. Ne les confondez pas !</div>
+
+<h3>Opérateurs logiques</h3>
+<p>Rappel du chapitre 1 : <code>and</code> (les deux), <code>or</code> (au moins un), <code>not</code> (l'inverse). Ils combinent plusieurs conditions.</p>
+<pre class="code">
+note = 12
+presence = 90
+
+print(note >= 10)                       # True
+print(note >= 10 and presence >= 80)    # True : les deux sont vrais
+print(note >= 15 or presence >= 80)     # True : un seul suffit
+print(not (note >= 10))                 # False : l'inverse
+</pre>
+<p><b>À vous :</b> changez <code>presence</code> à <code>50</code> et regardez la 2e ligne.</p>
+
+<div class="exo"><h3>✍️ Exercices</h3>
+<p><b>1.</b> Complétez le programme pour afficher l'aire d'un rectangle de longueur 8 et de largeur 5.</p>
+<pre class="code">
+longueur = 8
+largeur = 5
+# écrivez la suite ici
+</pre>
+<p><b>2.</b> Convertissez 25 °C en Fahrenheit avec la formule <code>F = C × 9 / 5 + 32</code>.</p>
+<pre class="code">
+celsius = 25
+# écrivez la suite ici
+</pre>
+<p><b>3.</b> Un élève a 12, 15 et 9. Calculez sa moyenne et affichez-la avec une phrase.</p></div>
+<div class="retenir">Variable = boîte étiquetée. Types : <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>. <code>input()</code> donne du texte, donc on convertit avec <code>int()</code> ou <code>float()</code>. <code>=</code> range, <code>==</code> compare.</div>
+<div class="nav"><a href="chapitre-01.html">← Chapitre précédent : 1</a><a href="chapitre-03.html">Chapitre suivant : 3 →</a></div></main><script src="course.js"></script></body></html>

@@ -1,0 +1,89 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 8 — Programmation orientée objet</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-07.html">← Ch.7</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 8 · 4 h</span><h1>Découvrir les classes et les objets</h1><p>Jusqu'ici, nous avons manipulé des variables, des collections et des fonctions. La programmation orientée objet (POO) permet de regrouper dans une même structure des données et les actions qui les utilisent.</p>
+<h2>1. Classe ou objet : quelle différence ?</h2><div class="def">Une <b>classe</b> est un modèle qui décrit les caractéristiques et les comportements d'un type d'objet. Un <b>objet</b> est un exemplaire concret créé à partir de cette classe.</div><div class="cest">La classe est le plan d'une maison ; les objets sont les maisons construites à partir de ce plan. Elles partagent une structure, mais peuvent avoir des valeurs différentes.</div><figure><svg viewBox="0 0 640 180" width="640" role="img" aria-label="Une classe permet de créer plusieurs objets"><rect x="220" y="8" width="200" height="55" rx="10" fill="#e8f1fb" stroke="#306998" stroke-width="2"/><text x="320" y="31" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Classe Capteur</text><text x="320" y="50" text-anchor="middle" font-size="12">modèle commun</text><g stroke="#306998" stroke-width="2" fill="none"><path d="M320 63 V90 M110 90 H530 M110 90 V112 M320 90 V112 M530 90 V112"/></g><g><rect x="25" y="112" width="170" height="55" rx="9" fill="#fff8dc" stroke="#d6a500"/><rect x="235" y="112" width="170" height="55" rx="9" fill="#e7f7ec" stroke="#2e9e57"/><rect x="445" y="112" width="170" height="55" rx="9" fill="#fdeceb" stroke="#d64545"/><g font-size="14" text-anchor="middle" fill="#1f2937"><text x="110" y="135" font-weight="700">capteur_A</text><text x="110" y="153">22.5 °C</text><text x="320" y="135" font-weight="700">capteur_B</text><text x="320" y="153">36.2 °C</text><text x="530" y="135" font-weight="700">capteur_C</text><text x="530" y="153">18.9 °C</text></g></g></svg><figcaption>Une même classe peut produire plusieurs objets avec des états différents.</figcaption></figure>
+<h2>2. Créer une classe avec class</h2><p>On utilise le mot-clé <code>class</code>. La méthode spéciale <code>__init__</code> initialise les attributs de chaque nouvel objet. Le paramètre <code>self</code> désigne l'objet en cours.</p><pre class="code">
+class Etudiant:
+    def __init__(self, nom, note):
+        self.nom = nom
+        self.note = note
+
+    def afficher(self):
+        print(self.nom, "a obtenu", self.note, "/ 20")
+
+etudiant1 = Etudiant("Amina", 16)
+etudiant2 = Etudiant("Mahamat", 13)
+etudiant1.afficher()
+etudiant2.afficher()
+</pre>
+<h2>3. Attributs et méthodes</h2><table><tr><th>Élément</th><th>Rôle</th><th>Exemple</th></tr><tr><td>Attribut</td><td>Stocke une caractéristique ou un état.</td><td><code>self.temperature</code></td></tr><tr><td>Méthode</td><td>Définit une action réalisée par l'objet.</td><td><code>lire()</code>, <code>alerter()</code></td></tr><tr><td>Constructeur</td><td>Initialise le nouvel objet.</td><td><code>__init__()</code></td></tr></table>
+<h3>Exemple IoT : représenter un capteur</h3><pre class="code">
+class Capteur:
+    def __init__(self, nom, temperature, seuil=35):
+        self.nom = nom
+        self.temperature = temperature
+        self.seuil = seuil
+
+    def est_en_alerte(self):
+        return self.temperature > self.seuil
+
+    def afficher_etat(self):
+        if self.est_en_alerte():
+            print(self.nom, ": ALERTE", self.temperature, "°C")
+        else:
+            print(self.nom, ": normal", self.temperature, "°C")
+
+capteurs = [Capteur("Salle A", 24.5), Capteur("Salle B", 38.1)]
+for capteur in capteurs:
+    capteur.afficher_etat()
+</pre>
+<h2>4. Encapsulation : protéger les données</h2><p>L'encapsulation consiste à organiser les données et les opérations qui les concernent dans un objet, en évitant de modifier son état n'importe comment. On peut fournir des méthodes qui vérifient les nouvelles valeurs.</p><pre class="code">
+class Compte:
+    def __init__(self, titulaire, solde=0):
+        self.titulaire = titulaire
+        self.solde = solde
+
+    def deposer(self, montant):
+        if montant > 0:
+            self.solde += montant
+
+    def afficher_solde(self):
+        print(self.titulaire, " : ", self.solde, "FCFA")
+
+compte = Compte("Nadia", 5000)
+compte.deposer(2500)
+compte.afficher_solde()
+</pre>
+<h2>5. À vous de jouer</h2><div class="exo"><h3>Exercice — Une station météo</h3><p>Créez une classe <code>StationMeteo</code> avec un nom et une température. Ajoutez une méthode qui affiche « chaud » si la température dépasse 30 °C, sinon « normal ».</p><pre class="code">
+class StationMeteo:
+    def __init__(self, nom, temperature):
+        # À compléter
+        pass
+
+    def afficher(self):
+        # À compléter
+        pass
+
+station = StationMeteo("Campus", 32)
+station.afficher()
+</pre></div><div class="quiz" data-indice="La classe est le modèle ; l'objet est une instance concrète de ce modèle."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Que représente <code>capteur1 = Capteur("T1", 22)</code> ?</p><button>Une nouvelle classe</button><button data-ok>Un objet (une instance)</button><button>Un module</button></div>
+<h2>6. Mini-projet intégrateur — carnet de mesures</h2><p>Vous allez réutiliser plusieurs notions du cours : une classe pour représenter une station, une liste pour stocker les relevés, une fonction pour calculer la moyenne et une condition pour signaler une température élevée.</p><pre class="code">class Station:
+    def __init__(self, nom, mesures):
+        self.nom = nom
+        self.mesures = mesures
+
+    def moyenne(self):
+        if len(self.mesures) == 0:
+            return 0
+        return sum(self.mesures) / len(self.mesures)
+
+    def afficher_bilan(self, seuil=35):
+        moyenne = self.moyenne()
+        print("Station :", self.nom)
+        print("Moyenne :", round(moyenne, 1), "°C")
+        if moyenne > seuil:
+            print("ALERTE : vérifier la température !")
+        else:
+            print("Situation normale.")
+
+station = Station("Laboratoire", [24.2, 25.0, 37.1, 26.4])
+station.afficher_bilan()</pre><div class="exo"><h3>Améliorations à réaliser</h3><ol><li>Ajoutez un attribut <code>lieu</code> à la station.</li><li>Ajoutez une méthode qui affiche la température maximale.</li><li>Testez le programme avec une liste vide.</li><li>Ajoutez un contrôle qui ignore une mesure non numérique.</li><li>Expliquez quelles parties du programme relèvent des données, des traitements et de l'affichage.</li></ol></div>
+<div class="retenir">La POO associe des données (attributs) et des comportements (méthodes). Une classe définit le modèle ; chaque objet possède son propre état.</div><div class="nav"><a href="chapitre-07.html">← Chapitre précédent : 7</a><a href="index.html">Fin du parcours · Retour au sommaire</a></div></main><script src="course.js"></script></body></html>

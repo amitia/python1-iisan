@@ -1,0 +1,221 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 5 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 5 · 3 h</span><h1>Fonctions et modularité</h1>
+<p>Imaginez que vous deviez convertir des températures de Celsius en Fahrenheit dans 50 endroits de votre programme. Allez-vous recopier la formule 50 fois ? Et si elle contient une erreur, la corriger 50 fois ? Les <b>fonctions</b> règlent ce problème : on écrit la formule <b>une seule fois</b> et on l'appelle quand on en a besoin.</p>
+
+<h2>1. Qu'est-ce qu'une fonction ?</h2>
+<div class="def">Une <b>fonction</b> est un bloc de code qui porte un nom, reçoit éventuellement des données (<b>paramètres</b>), fait un travail et peut renvoyer un résultat (<b>valeur de retour</b>).</div>
+<div class="cest">une machine à jus. Vous y mettez des fruits (entrée), elle travaille, et vous récupérez un jus (sortie). Vous n'avez pas besoin de savoir comment les lames tournent à l'intérieur : vous savez juste ce qu'elle fait.</div>
+<figure><svg viewBox="0 0 640 170" width="640" role="img" aria-label="Une fonction est une machine">
+<defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="75" y="35" fill="#306998">Entrée (paramètre)</text><text x="565" y="35" fill="#2e9e57">Sortie (retour)</text>
+<rect x="215" y="45" width="210" height="95" rx="14" fill="#263238"/><text x="320" y="82" fill="#ffd43b" font-family="Consolas,monospace">celsius_vers_f(c)</text><text x="320" y="110" fill="#cfd8dc" font-size="13" font-weight="400">c × 9 / 5 + 32</text>
+<path d="M150 92 H210" stroke="#444" stroke-width="3" marker-end="url(#a5)"/><path d="M430 92 H490" stroke="#444" stroke-width="3" marker-end="url(#a5)"/>
+<circle r="22" fill="#9ed0ff" stroke="#306998" stroke-width="2"><animate attributeName="cx" values="60;150;60" keyTimes="0;.5;1" dur="5s" repeatCount="indefinite"/><set attributeName="cy" to="92"/></circle>
+<text y="98" font-size="14"><animate attributeName="x" values="60;150;60" keyTimes="0;.5;1" dur="5s" repeatCount="indefinite"/>25</text>
+<circle cy="92" r="22" fill="#d9f5e3" stroke="#2e9e57" stroke-width="2" opacity="0"><animate attributeName="cx" values="450;565;565" keyTimes="0;.5;1" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.49;.5;.95;1" dur="5s" repeatCount="indefinite"/></circle>
+<text x="565" y="98" font-size="14" opacity="0">77<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.49;.5;.95;1" dur="5s" repeatCount="indefinite"/></text></g></svg>
+<figcaption>On donne 25 °C à la machine, elle renvoie 77 °F.</figcaption></figure>
+<h3>Pourquoi des fonctions ?</h3>
+<table><tr><th>Avantage</th><th>C'est-à-dire…</th></tr><tr><td>Éviter de se répéter</td><td>On écrit la recette une fois, on la refait quand on veut</td></tr><tr><td>Programme plus lisible</td><td>On lit <code>moyenne(notes)</code> au lieu de 5 lignes de calcul</td></tr><tr><td>Facile à corriger</td><td>Une erreur se corrige à un seul endroit</td></tr><tr><td>Réutilisable</td><td>La même fonction sert dans plusieurs programmes</td></tr></table>
+
+<h2>2. Définir et appeler une fonction</h2>
+<p>On <b>définit</b> avec <code>def</code>, puis on <b>appelle</b> par son nom. <i>C'est comme</i> écrire une recette dans un livre (définir), puis la préparer un jour de fête (appeler).</p>
+<pre class="code">
+def saluer():
+    print("Bonjour et bienvenue !")
+
+saluer()      # appel
+saluer()      # on peut l'appeler autant de fois qu'on veut
+</pre>
+<h3>Les paramètres : donner des informations à la fonction</h3>
+<pre class="code">
+def saluer(prenom):
+    print("Bonjour", prenom, "!")
+
+saluer("Awa")
+saluer("Moussa")
+</pre>
+<h3>La valeur de retour : récupérer un résultat avec return</h3>
+<div class="def"><code>return</code> renvoie un résultat à l'endroit où la fonction a été appelée, puis termine la fonction.</div>
+<pre class="code">
+# IoT : convertir une température
+def celsius_vers_fahrenheit(c):
+    return c * 9 / 5 + 32
+
+print(celsius_vers_fahrenheit(25))
+print(celsius_vers_fahrenheit(0))
+
+mesure = celsius_vers_fahrenheit(37)   # on garde le résultat dans une variable
+print("Température corporelle :", mesure, "°F")
+</pre>
+<div class="attention"><b>print n'est pas return.</b> <code>print</code> affiche à l'écran, mais le résultat est perdu. <code>return</code> donne le résultat au programme qui peut ensuite s'en servir pour d'autres calculs.</div>
+<div class="quiz" data-indice="Seul return permet de réutiliser le résultat."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Que faut-il utiliser pour qu'une fonction <b>renvoie</b> un résultat réutilisable ?</p><button>print</button><button data-ok>return</button><button>def</button></div>
+
+<h3>Plusieurs paramètres, valeurs par défaut</h3>
+<pre class="code">
+# Data : une moyenne arrondie
+def moyenne(valeurs, decimales=1):
+    return round(sum(valeurs) / len(valeurs), decimales)
+
+notes = [12, 15.5, 9, 17]
+print(moyenne(notes))                 # 13.4 (valeur par défaut : 1 décimale)
+print(moyenne(notes, decimales=2))    # 13.38
+</pre>
+<div class="cest">la commande d'un café : « un café » (le sucre par défaut est 1) ou « un café avec 2 sucres » (on précise).</div>
+<h3>Renvoyer plusieurs résultats</h3>
+<pre class="code">
+def bilan(releves):
+    return min(releves), max(releves), sum(releves) / len(releves)
+
+mini, maxi, moy = bilan([21.5, 23.4, 19.8, 25.1])   # un tuple, dépaqueté
+print("Min", mini, "- Max", maxi, "- Moyenne", round(moy, 1))
+</pre>
+
+<h2>3. Fonctions utiles : exemples IoT, IA, Data</h2>
+<h3>IoT : décider d'une alerte</h3>
+<pre class="code">
+def etat_temperature(t, seuil=35):
+    if t > seuil:
+        return "ALERTE : trop chaud"
+    elif t &lt; 10:
+        return "ALERTE : trop froid"
+    return "Normal"
+
+for mesure in [22, 36.5, 5, 28]:
+    print(mesure, "→", etat_temperature(mesure))
+</pre>
+<h3>IA : le neurone artificiel</h3>
+<p>Un neurone calcule une somme pondérée, puis applique une <b>fonction d'activation</b> qui « écrase » le résultat entre 0 et 1. <i>C'est comme</i> un interrupteur à variateur : plus le signal est fort, plus la sortie s'approche de 1.</p>
+<pre class="code">
+import math
+
+def sigmoide(x):
+    return 1 / (1 + math.exp(-x))
+
+def neurone(entrees, poids, biais):
+    somme = sum(e * p for e, p in zip(entrees, poids)) + biais
+    return sigmoide(somme)
+
+print(round(sigmoide(0), 2), round(sigmoide(5), 3), round(sigmoide(-5), 3))
+print("Sortie du neurone :", round(neurone([0.8, 0.2], [1.5, -2.0], 0.1), 3))
+</pre>
+<h3>Data : nettoyer une valeur</h3>
+<pre class="code">
+def nettoyer_prix(texte):
+    """Transforme ' 1 500 FCFA ' en 1500 (nombre)."""
+    chiffres = "".join(c for c in texte if c.isdigit())
+    return int(chiffres) if chiffres else None
+
+for brut in [" 1 500 FCFA ", "250F", "gratuit"]:
+    print(repr(brut), "→", nettoyer_prix(brut))
+</pre>
+<div class="retenir">La phrase entre triples guillemets <code>""" ... """</code> au début d'une fonction est sa <b>documentation</b> (docstring). Elle explique en une ligne ce que fait la fonction : une bonne habitude.</div>
+
+<h2>4. La portée des variables</h2>
+<div class="def">La <b>portée</b> d'une variable est la zone du programme où elle existe. Une variable créée <b>dans</b> une fonction est <b>locale</b> : elle n'existe que dedans. Une variable créée <b>en dehors</b> est <b>globale</b>.</div>
+<div class="cest">une maison : ce qui est dans une chambre (locale) reste dans la chambre, mais ce qui est dans le salon (global) est visible partout. Une chambre peut voir le salon, mais le salon ne voit pas dans les chambres.</div>
+<figure><svg viewBox="0 0 560 190" width="560" role="img" aria-label="Portée locale et globale">
+<g font-size="14" font-weight="700" text-anchor="middle"><rect x="10" y="10" width="540" height="170" rx="14" fill="#e8f1fb" stroke="#306998" stroke-width="2"/><text x="120" y="35" fill="#306998">Programme (global)</text><text x="120" y="60" font-family="Consolas,monospace" font-weight="400">seuil = 35</text>
+<rect x="260" y="30" width="270" height="130" rx="12" fill="#fff8dc" stroke="#e0a800" stroke-width="2"/><text x="395" y="55" fill="#9a7b00">Fonction (locale)</text><text x="395" y="85" font-family="Consolas,monospace" font-weight="400">resultat = t - seuil</text><text x="395" y="112" font-size="12" font-weight="400" fill="#555">peut LIRE seuil ✔</text><text x="395" y="135" font-size="12" font-weight="400" fill="#d64545">resultat disparaît à la sortie ✘</text></g>
+<path d="M170 70 C 220 90 230 90 258 90" stroke="#2e9e57" stroke-width="3" fill="none" marker-end="url(#a5)" stroke-dasharray="6"><animate attributeName="stroke-dashoffset" values="24;0" dur="1s" repeatCount="indefinite"/></path></svg></figure>
+<pre class="code">
+seuil = 35                      # variable globale
+
+def depasse(t):
+    ecart = t - seuil           # 'ecart' est locale ; 'seuil' est lue
+    return ecart
+
+print(depasse(40))
+print(seuil)                    # OK
+print(ecart)                    # ERREUR : ecart n'existe qu'à l'intérieur
+</pre>
+<p>Cette erreur est <b>normale</b> : lisez le message en rouge, il dit « name 'ecart' is not defined ». Supprimez la dernière ligne pour que tout fonctionne.</p>
+<div class="retenir">Bonne pratique : donnez à une fonction ce dont elle a besoin par ses <b>paramètres</b> et récupérez le résultat par <code>return</code>, plutôt que de modifier des variables globales.</div>
+
+<h2>5. Les modules</h2>
+<div class="def">Un <b>module</b> est un fichier Python qui contient des fonctions, que l'on peut importer dans un autre programme avec <code>import</code>.</div>
+<div class="cest">une boîte à outils. Python en fournit déjà plusieurs (<code>math</code>, <code>random</code>, <code>statistics</code>…), et vous pouvez fabriquer les vôtres.</div>
+<h3>Utiliser les modules de Python</h3>
+<pre class="code">
+import math, random, statistics
+
+print(math.sqrt(144))                 # racine carrée
+print(math.pi)
+
+random.seed(1)                        # même résultat à chaque essai
+mesures = [round(random.uniform(20, 30), 1) for _ in range(6)]   # capteur simulé
+print(mesures)
+print("Moyenne :", round(statistics.mean(mesures), 2))
+print("Écart-type :", round(statistics.stdev(mesures), 2))
+
+from math import sqrt                 # importer une seule fonction
+print(sqrt(81))
+</pre>
+<h3>Créer son propre module</h3>
+<p>Étape 1 : on écrit un fichier <code>capteur_outils.py</code> qui contient nos fonctions. Étape 2 : on l'importe. (Ici, Python crée le fichier pour vous ; sur votre ordinateur, vous le créerez dans VS Code.)</p>
+<pre class="code">
+import sys
+sys.path.insert(0, ".")
+
+with open("capteur_outils.py", "w") as f:
+    f.write('''
+def en_fahrenheit(c):
+    return c * 9 / 5 + 32
+
+def est_alerte(t, seuil=35):
+    return t > seuil
+''')
+
+import importlib, capteur_outils
+importlib.reload(capteur_outils)
+
+print(capteur_outils.en_fahrenheit(30))
+print(capteur_outils.est_alerte(38))
+</pre>
+<figure><svg viewBox="0 0 560 120" width="560" role="img" aria-label="Un programme importe un module">
+<g font-size="14" font-weight="700" text-anchor="middle"><rect x="20" y="25" width="200" height="70" rx="10" fill="#e8f1fb" stroke="#306998" stroke-width="2"/><text x="120" y="52">principal.py</text><text x="120" y="76" font-family="Consolas,monospace" font-weight="400" font-size="13">import capteur_outils</text>
+<rect x="340" y="25" width="200" height="70" rx="10" fill="#fff8dc" stroke="#e0a800" stroke-width="2"/><text x="440" y="52">capteur_outils.py</text><text x="440" y="76" font-size="12" font-weight="400">en_fahrenheit(), est_alerte()</text></g>
+<path d="M222 60 H336" stroke="#444" stroke-width="3" stroke-dasharray="8" marker-end="url(#a5)"><animate attributeName="stroke-dashoffset" values="32;0" dur="1.2s" repeatCount="indefinite"/></path><text x="280" y="50" font-size="13" text-anchor="middle" fill="#555">import</text></svg></figure>
+<div class="quiz" data-indice="Un module est un fichier qu'on importe."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Pour utiliser la fonction <code>sqrt</code> du module <code>math</code>, on écrit d'abord :</p><button>def math</button><button data-ok>import math</button><button>return math</button></div>
+
+<h2>6. Mini-projet : une station météo IoT</h2>
+<p>On assemble tout : chaque fonction fait <b>une seule chose</b>, et le programme principal les enchaîne. <i>C'est comme</i> une chaîne de montage où chaque poste a un rôle précis.</p>
+<pre class="code">
+import random
+random.seed(7)
+
+def lire_capteur():
+    """Simule une mesure de température."""
+    return round(random.uniform(18, 40), 1)
+
+def collecter(n):
+    return [lire_capteur() for _ in range(n)]
+
+def analyser(mesures, seuil=35):
+    alertes = [m for m in mesures if m > seuil]
+    return {"moyenne": round(sum(mesures) / len(mesures), 1),
+            "max": max(mesures),
+            "alertes": len(alertes)}
+
+def rapport(bilan):
+    print("=== Rapport de la station ===")
+    for cle, valeur in bilan.items():
+        print(f"{cle:>8} : {valeur}")
+
+donnees = collecter(10)
+print("Mesures :", donnees)
+rapport(analyser(donnees))
+</pre>
+<div class="exo"><h3>✍️ Exercices</h3>
+<p><b>1.</b> Écrivez une fonction <code>est_pair(n)</code> qui renvoie <code>True</code> si <code>n</code> est pair.</p>
+<pre class="code">
+def est_pair(n):
+    # écrivez la suite ici
+    pass
+
+print(est_pair(4), est_pair(7))
+</pre>
+<p><b>2. Data.</b> Écrivez <code>pourcentage(partie, total)</code> qui renvoie le pourcentage arrondi à 1 décimale. Test : <code>pourcentage(45, 60)</code> doit donner 75.0.</p>
+<p><b>3. IA.</b> Écrivez <code>normaliser(x, mini, maxi)</code> qui renvoie <code>(x - mini) / (maxi - mini)</code>, puis normalisez l'âge 32 sur l'intervalle 18 à 60.</p>
+<p><b>4. IoT.</b> Ajoutez dans le mini-projet une fonction qui affiche « RAS » si aucune alerte n'est détectée.</p></div>
+<div class="retenir"><code>def nom(parametres):</code> définit, <code>nom(valeurs)</code> appelle, <code>return</code> renvoie. Variable locale = vit dans la fonction. Module = fichier de fonctions qu'on <code>import</code>e. Une fonction = une tâche.</div>
+<div class="nav"><a href="chapitre-04.html">← Chapitre précédent : 4</a><a href="chapitre-06.html">Chapitre suivant : 6 →</a></div></main><script src="course.js"></script></body></html>

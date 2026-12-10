@@ -1,0 +1,197 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 4 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 4 · 4 h</span><h1>Structures de données</h1>
+<p>Une variable ne contient qu'<b>une seule</b> valeur. Mais un capteur de température envoie une mesure toutes les minutes, un modèle d'IA reçoit des milliers d'exemples, une analyse de données manipule des tableaux entiers. Il faut donc des « contenants » capables de ranger <b>plusieurs valeurs à la fois</b> : ce sont les <b>structures de données</b> (ou collections).</p>
+<div class="cest">la différence entre un seul tiroir et une commode entière. Chaque type de commode (liste, tuple, dictionnaire, ensemble) a sa façon de ranger.</div>
+
+<figure><svg viewBox="0 0 680 150" width="680" role="img" aria-label="Les quatre collections">
+<g font-size="14" font-weight="700" text-anchor="middle"><g stroke-width="2">
+<rect x="10" y="20" width="150" height="100" rx="12" fill="#e8f1fb" stroke="#306998"/><rect x="180" y="20" width="150" height="100" rx="12" fill="#fff8dc" stroke="#e0a800"/><rect x="350" y="20" width="150" height="100" rx="12" fill="#e7f7ec" stroke="#2e9e57"/><rect x="520" y="20" width="150" height="100" rx="12" fill="#fde2e0" stroke="#d64545"/></g>
+<text x="85" y="48">Liste</text><text x="85" y="72" font-family="Consolas,monospace" font-weight="400">[ 12, 15, 9 ]</text><text x="85" y="100" font-size="12" font-weight="400">ordonnée, modifiable</text>
+<text x="255" y="48">Tuple</text><text x="255" y="72" font-family="Consolas,monospace" font-weight="400">( 12.6, 15.2 )</text><text x="255" y="100" font-size="12" font-weight="400">ordonné, figé</text>
+<text x="425" y="48">Dictionnaire</text><text x="425" y="72" font-family="Consolas,monospace" font-weight="400">{ "id": 7 }</text><text x="425" y="100" font-size="12" font-weight="400">clé → valeur</text>
+<text x="595" y="48">Ensemble</text><text x="595" y="72" font-family="Consolas,monospace" font-weight="400">{ 1, 2, 3 }</text><text x="595" y="100" font-size="12" font-weight="400">sans doublons</text></g></svg>
+<figcaption>Les quatre structures de Python : chacune répond à un besoin différent.</figcaption></figure>
+
+<h2>1. Les listes</h2>
+<div class="def">Une <b>liste</b> est une suite ordonnée de valeurs, écrite entre crochets <code>[ ]</code>. On peut la modifier : ajouter, retirer, changer des éléments.</div>
+<div class="cest">une liste de courses, ou un train dont on peut ajouter ou retirer des wagons. Chaque wagon a un numéro, en commençant par <b>0</b>.</div>
+<figure><svg viewBox="0 0 640 150" width="640" role="img" aria-label="Liste comme un train de wagons">
+<defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<g font-family="Consolas,monospace" text-anchor="middle"><g fill="#9ed0ff" stroke="#306998" stroke-width="2"><rect x="20" y="40" width="90" height="50" rx="8"/><rect x="125" y="40" width="90" height="50" rx="8"/><rect x="230" y="40" width="90" height="50" rx="8"/><rect x="335" y="40" width="90" height="50" rx="8"/></g>
+<g font-size="22" font-weight="700"><text x="65" y="73">21.5</text><text x="170" y="73">22.0</text><text x="275" y="73">23.4</text><text x="380" y="73">24.1</text></g>
+<g font-size="15" fill="#306998"><text x="65" y="115">0</text><text x="170" y="115">1</text><text x="275" y="115">2</text><text x="380" y="115">3</text></g>
+<g fill="#ffd43b" stroke="#c9a400" stroke-width="2" stroke-dasharray="5"><rect x="440" y="40" width="90" height="50" rx="8"><animate attributeName="opacity" values="0;1;1;0" dur="4s" repeatCount="indefinite"/></rect></g>
+<text x="485" y="73" font-size="22" font-weight="700"><animate attributeName="opacity" values="0;1;1;0" dur="4s" repeatCount="indefinite"/>25.3</text><text x="485" y="115" font-size="15" fill="#306998"><animate attributeName="opacity" values="0;1;1;0" dur="4s" repeatCount="indefinite"/>4</text></g>
+<text x="580" y="70" font-size="13" fill="#555" text-anchor="middle">append()</text><path d="M545 65 H525" stroke="#444" stroke-width="2" marker-end="url(#a4)"/></svg>
+<figcaption>Les températures relevées par un capteur IoT. Un nouveau wagon (4) s'ajoute avec <code>append()</code>.</figcaption></figure>
+<h3>Pourquoi et quand ?</h3>
+<p>Utilisez une liste quand l'<b>ordre compte</b>, quand les valeurs peuvent se <b>répéter</b> et quand le contenu va <b>changer</b> : des mesures successives, une file de tâches, les notes d'une classe.</p>
+<h3>Comment ?</h3>
+<pre class="code">
+# IoT : les relevés d'un capteur de température (°C)
+releves = [21.5, 22.0, 23.4, 24.1]
+
+print(releves[0])        # premier élément
+print(releves[-1])       # dernier élément
+releves.append(25.3)     # ajouter à la fin
+releves.insert(0, 20.9)  # insérer au début
+releves.remove(22.0)     # retirer une valeur
+print(releves)
+
+print("Nombre de mesures :", len(releves))
+print("Min :", min(releves), " Max :", max(releves))
+print("Moyenne :", sum(releves) / len(releves))
+print("Triée :", sorted(releves))
+print("Les 3 premières :", releves[0:3])
+</pre>
+<p><b>À vous :</b> ajoutez la mesure <code>26.8</code> avec <code>append</code> et regardez la moyenne changer.</p>
+<table><tr><th>Action</th><th>Instruction</th></tr><tr><td>Ajouter à la fin</td><td><code>liste.append(x)</code></td></tr><tr><td>Insérer à une position</td><td><code>liste.insert(i, x)</code></td></tr><tr><td>Retirer une valeur</td><td><code>liste.remove(x)</code></td></tr><tr><td>Retirer par position</td><td><code>liste.pop(i)</code></td></tr><tr><td>Trier</td><td><code>liste.sort()</code> ou <code>sorted(liste)</code></td></tr><tr><td>Compter / chercher</td><td><code>len(liste)</code>, <code>x in liste</code></td></tr></table>
+<div class="quiz" data-indice="On compte à partir de 0 : les positions sont 0, 1, 2, 3."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Dans <code>[21.5, 22.0, 23.4, 24.1]</code>, que vaut l'élément à la position 2 ?</p><button>22.0</button><button data-ok>23.4</button><button>24.1</button></div>
+
+<h2>2. Les tuples</h2>
+<div class="def">Un <b>tuple</b> est une suite ordonnée de valeurs écrite entre parenthèses <code>( )</code>, mais qu'on <b>ne peut plus modifier</b> après sa création.</div>
+<div class="cest">une carte d'identité ou des coordonnées GPS : on les lit, mais on ne les réécrit pas au stylo.</div>
+<h3>Pourquoi et quand ?</h3>
+<p>Quand une information forme un <b>ensemble figé</b> : la position d'un capteur (latitude, longitude), une couleur (R, V, B), la taille d'une image (largeur, hauteur) pour un modèle d'IA. Le tuple protège contre une modification par erreur.</p>
+<pre class="code">
+# IoT : la position fixe d'un capteur à N'Djamena
+position = (12.1348, 15.0557)
+
+print("Latitude :", position[0])
+print("Longitude :", position[1])
+
+# Dépaquetage : on range chaque valeur dans sa variable
+lat, lon = position
+print(f"Capteur installé en {lat}, {lon}")
+
+# position[0] = 13.0   # ← décommentez : Python refuse (TypeError)
+</pre>
+<div class="attention">Essayez de retirer le <code>#</code> devant la dernière ligne : Python affiche une erreur. C'est <b>voulu</b> : le tuple ne se modifie pas.</div>
+
+<h2>3. Les dictionnaires</h2>
+<div class="def">Un <b>dictionnaire</b> range des informations par paires <b>clé : valeur</b>, entre accolades <code>{ }</code>. On retrouve une valeur grâce à son nom (la clé), pas à sa position.</div>
+<div class="cest">un annuaire téléphonique ou une fiche d'identité : on cherche « Awa » et on obtient son numéro, sans compter les pages.</div>
+<figure><svg viewBox="0 0 600 190" width="600" role="img" aria-label="Dictionnaire clé valeur">
+<g font-size="15" font-family="Consolas,monospace" text-anchor="middle"><text x="300" y="20" font-family="Segoe UI,sans-serif" font-weight="700" fill="#306998">Fiche d'un capteur</text>
+<g font-weight="700"><rect x="90" y="35" width="140" height="34" fill="#306998"/><text x="160" y="58" fill="#fff">CLÉ</text><rect x="230" y="35" width="240" height="34" fill="#ffd43b"/><text x="350" y="58">VALEUR</text></g>
+<g stroke="#9bb" fill="#fff"><rect x="90" y="69" width="140" height="34"/><rect x="230" y="69" width="240" height="34"/><rect x="90" y="103" width="140" height="34"/><rect x="230" y="103" width="240" height="34"/><rect x="90" y="137" width="140" height="34"/><rect x="230" y="137" width="240" height="34"/></g>
+<text x="160" y="92">"id"</text><text x="350" y="92">"TEMP-07"</text><text x="160" y="126">"type"</text><text x="350" y="126">"température"</text><text x="160" y="160">"valeur"</text><text x="350" y="160">23.4</text>
+<rect x="88" y="67" width="384" height="38" fill="none" stroke="#d64545" stroke-width="3" rx="4"><animate attributeName="y" values="67;101;135;67" dur="6s" repeatCount="indefinite"/></rect></g></svg>
+<figcaption>Le cadre rouge « cherche » une clé et trouve directement sa valeur.</figcaption></figure>
+<h3>Pourquoi et quand ?</h3>
+<p>Quand chaque donnée a un <b>nom</b> : la fiche d'un capteur (IoT), les caractéristiques d'une personne pour un modèle d'IA, un enregistrement d'un tableau (Data).</p>
+<pre class="code">
+capteur = {"id": "TEMP-07", "type": "température", "valeur": 23.4}
+
+print(capteur["id"])                    # lire par la clé
+capteur["valeur"] = 24.9                # modifier
+capteur["batterie"] = 87                # ajouter une nouvelle clé
+print(capteur.get("humidite", "absent"))# lecture sûre
+
+for cle, valeur in capteur.items():     # parcourir
+    print(cle, "→", valeur)
+
+# IA : les paramètres d'un petit modèle
+modele = {"nom": "classifieur", "taux_apprentissage": 0.01, "epoques": 50}
+print("Le modèle s'entraîne sur", modele["epoques"], "époques")
+</pre>
+<div class="quiz" data-indice="On cherche par la clé, ici « type »."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Que renvoie <code>capteur["type"]</code> ?</p><button>"TEMP-07"</button><button data-ok>"température"</button><button>23.4</button></div>
+
+<h2>4. Les ensembles (sets)</h2>
+<div class="def">Un <b>ensemble</b> est un groupe de valeurs <b>uniques</b>, sans ordre, écrit entre accolades <code>{ }</code>. Les doublons disparaissent tout seuls.</div>
+<div class="cest">un sac de billes de couleurs distinctes : si vous mettez deux fois une bille rouge, il n'y a toujours qu'une seule couleur rouge dans la liste des couleurs.</div>
+<h3>Pourquoi et quand ?</h3>
+<p>Pour <b>supprimer les doublons</b> (liste des clients différents), vérifier qu'une valeur existe très vite, ou comparer deux groupes : appareils connectés hier et aujourd'hui (IoT), mots uniques d'un texte (IA).</p>
+<pre class="code">
+# Data : les villes d'un fichier de ventes, avec des doublons
+villes = ["Moundou", "Sarh", "Moundou", "Abéché", "Sarh", "Moundou"]
+uniques = set(villes)
+print(uniques, "→", len(uniques), "villes différentes")
+
+# IoT : quels capteurs sont actifs ?
+hier = {"T1", "T2", "T3", "T4"}
+aujourdhui = {"T2", "T3", "T5"}
+print("Toujours actifs :", hier & aujourdhui)   # intersection
+print("Tous les capteurs :", hier | aujourdhui) # union
+print("Disparus :", hier - aujourdhui)          # différence
+</pre>
+<figure><svg viewBox="0 0 520 170" width="520" role="img" aria-label="Opérations sur les ensembles">
+<g font-size="14" font-weight="700" text-anchor="middle"><circle cx="210" cy="85" r="65" fill="#9ed0ff" fill-opacity=".6" stroke="#306998" stroke-width="2"/><circle cx="310" cy="85" r="65" fill="#ffd43b" fill-opacity=".6" stroke="#c9a400" stroke-width="2"/>
+<text x="165" y="78">T1</text><text x="165" y="98">T4</text><text x="260" y="78">T2</text><text x="260" y="98">T3</text><text x="355" y="88">T5</text><text x="180" y="20" fill="#306998">hier</text><text x="340" y="20" fill="#9a7b00">aujourd'hui</text>
+<circle cx="260" cy="85" r="30" fill="none" stroke="#d64545" stroke-width="3" stroke-dasharray="6"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle></g>
+<text x="260" y="165" text-anchor="middle" font-size="13" fill="#d64545">intersection : T2, T3</text></svg></figure>
+
+<h2>5. Quelle structure choisir ?</h2>
+<table><tr><th>Besoin</th><th>Structure</th><th>Exemple</th></tr>
+<tr><td>Suite de valeurs qui change</td><td>Liste</td><td>Mesures d'un capteur</td></tr>
+<tr><td>Groupe de valeurs qui ne doit pas changer</td><td>Tuple</td><td>Position GPS</td></tr>
+<tr><td>Données avec des noms</td><td>Dictionnaire</td><td>Fiche d'un capteur, une ligne d'un tableau</td></tr>
+<tr><td>Valeurs uniques, comparaisons de groupes</td><td>Ensemble</td><td>Clients différents</td></tr></table>
+<div class="quiz" data-indice="Pensez aux doublons qui disparaissent."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Pour obtenir la liste des clients différents à partir d'une liste avec des répétitions, on utilise :</p><button>un tuple</button><button data-ok>un ensemble (set)</button><button>un dictionnaire</button></div>
+
+<h2>6. Parcourir et manipuler les collections</h2>
+<div class="cest">passer devant chaque wagon du train pour vérifier son contenu : c'est la boucle <code>for</code> du chapitre 3 appliquée à une collection.</div>
+<h3>Data-Analyse : parcourir et filtrer</h3>
+<pre class="code">
+ventes = [12000, 8500, 15200, 7800, 20100, 9900]
+
+total = 0
+for v in ventes:
+    total = total + v
+print("Total :", total, "FCFA")
+
+# Filtrer : garder les grosses ventes
+grosses = [v for v in ventes if v >= 10000]   # compréhension de liste
+print("Ventes >= 10000 :", grosses)
+
+# Transformer : appliquer 18 % de TVA à chaque vente
+avec_tva = [round(v * 1.18) for v in ventes]
+print("Avec TVA :", avec_tva)
+</pre>
+<div class="def">Une <b>compréhension de liste</b> <code>[ f(x) for x in liste if condition ]</code> construit une nouvelle liste en une seule ligne.</div>
+<div class="cest">une chaîne de tri dans une usine : chaque objet passe, est contrôlé (<code>if</code>), éventuellement transformé, puis rangé dans un nouveau bac.</div>
+<h3>IoT : détecter une alerte</h3>
+<pre class="code">
+releves = [21.5, 22.0, 35.8, 23.4, 36.2, 24.1]
+SEUIL = 35
+
+alertes = []
+for i, t in enumerate(releves):          # enumerate donne la position ET la valeur
+    if t > SEUIL:
+        alertes.append((i, t))           # un tuple (position, valeur)
+
+print("Alertes (position, température) :", alertes)
+</pre>
+<h3>IA : préparer des données (normalisation)</h3>
+<p>Avant d'entraîner un modèle, on ramène souvent les valeurs entre 0 et 1 pour que toutes aient le même poids. <i>C'est comme</i> convertir toutes les notes « sur 10 », « sur 20 » et « sur 100 » en pourcentages pour pouvoir les comparer.</p>
+<pre class="code">
+ages = [18, 25, 32, 47, 60]
+mini, maxi = min(ages), max(ages)
+
+normalises = [(a - mini) / (maxi - mini) for a in ages]
+print([round(x, 2) for x in normalises])
+</pre>
+<h3>Data : compter avec un dictionnaire</h3>
+<pre class="code">
+reponses = ["oui", "non", "oui", "oui", "peut-être", "non", "oui"]
+
+compte = {}
+for r in reponses:
+    compte[r] = compte.get(r, 0) + 1
+
+print(compte)
+</pre>
+
+<div class="exo"><h3>✍️ Exercices</h3>
+<p><b>1. IoT.</b> Voici les humidités mesurées : <code>[55, 61, 48, 70, 66]</code>. Affichez la moyenne et la valeur maximale.</p>
+<pre class="code">
+humidites = [55, 61, 48, 70, 66]
+# écrivez la suite ici
+</pre>
+<p><b>2. Data.</b> Avec <code>notes = [8, 14, 11, 5, 17, 10]</code>, construisez la liste des notes admises (≥ 10) et affichez leur nombre.</p>
+<pre class="code">
+notes = [8, 14, 11, 5, 17, 10]
+# écrivez la suite ici
+</pre>
+<p><b>3. IA.</b> Créez un dictionnaire <code>etudiant</code> avec les clés <code>nom</code>, <code>age</code> et <code>moyenne</code>, puis affichez une phrase avec ces valeurs.</p></div>
+<div class="retenir">Liste <code>[ ]</code> = suite modifiable. Tuple <code>( )</code> = suite figée. Dictionnaire <code>{clé: valeur}</code> = données nommées. Ensemble <code>{ }</code> = valeurs uniques. On les parcourt avec <code>for</code> et on les filtre avec une compréhension de liste.</div>
+<div class="nav"><a href="chapitre-03.html">← Chapitre précédent : 3</a><a href="chapitre-05.html">Chapitre suivant : 5 →</a></div></main><script src="course.js"></script></body></html>

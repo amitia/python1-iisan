@@ -1,0 +1,332 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 3 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 3 · 4 h</span><h1>Structures de contrôle</h1>
+<p>Jusqu'ici, nos programmes allaient tout droit, ligne après ligne. Dans ce chapitre, vous apprenez à <b>faire des choix</b> (conditions) et à <b>répéter des actions</b> (boucles). C'est ce qui rend un programme intelligent et utile.</p>
+<div class="attention">Rappel : en Python, ce qui est « à l'intérieur » d'un <code>if</code> ou d'une boucle est <b>décalé de 4 espaces</b> (indentation) et la ligne d'en-tête se termine par <code>:</code>.</div>
+
+<h2>1. Les conditions : if, elif, else</h2>
+<div class="def">Une <b>condition</b> permet au programme d'exécuter une instruction seulement si une affirmation est vraie.</div>
+<div class="cest">un feu tricolore ou un parapluie : « S'il pleut, je prends un parapluie ; sinon, je n'en prends pas ».</div>
+<figure><svg viewBox="0 0 520 250" width="520" role="img" aria-label="Organigramme d'une condition">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<g font-size="14" font-weight="700" text-anchor="middle"><rect x="190" y="8" width="140" height="34" rx="17" fill="#263238"/><text x="260" y="30" fill="#fff">Début</text>
+<polygon points="260,62 350,105 260,148 170,105" fill="#fff8dc" stroke="#e0a800" stroke-width="2"/><text x="260" y="101">note &gt;= 10 ?</text>
+<rect x="30" y="180" width="170" height="40" rx="8" fill="#e7f7ec" stroke="#2e9e57" stroke-width="2"/><text x="115" y="205">Afficher « Admis »</text>
+<rect x="320" y="180" width="170" height="40" rx="8" fill="#fde2e0" stroke="#d64545" stroke-width="2"/><text x="405" y="205">Afficher « Échoué »</text></g>
+<g stroke="#444" stroke-width="2" fill="none" marker-end="url(#a3)" class="pulse"><line x1="260" y1="42" x2="260" y2="60"/><path d="M200 130 L115 178"/><path d="M320 130 L405 178"/></g>
+<g font-size="13" fill="#2e9e57" font-weight="700"><text x="135" y="145">OUI</text></g><g font-size="13" fill="#d64545" font-weight="700"><text x="355" y="145">NON</text></g></svg>
+<figcaption>Le programme arrive à un carrefour et prend un seul des deux chemins.</figcaption></figure>
+<h3>Condition simple et à deux choix : if / else</h3>
+<pre class="code">
+age = 17
+
+if age >= 18:
+    print("Vous êtes majeur")
+else:
+    print("Vous êtes mineur")
+</pre>
+<p><b>À vous :</b> mettez <code>age = 25</code> et exécutez de nouveau.</p>
+<h3>Un exemple concret : surveiller une batterie</h3>
+<p>Un appareil connecté peut vérifier le niveau de sa batterie. Si la charge passe sous 20 %, le programme affiche une alerte ; sinon, il indique que tout va bien.</p>
+<pre class="code">battery = 15
+
+if battery &lt; 20:
+    print("Batterie faible : recharge nécessaire 🔋")
+else:
+    print("Batterie suffisante : fonctionnement normal ✅")</pre>
+<p><b>Essayez :</b> remplacez <code>15</code> par <code>65</code>, puis exécutez à nouveau. Observez le changement de résultat.</p>
+<h3>Plusieurs cas : elif</h3>
+<div class="cest">le bulletin scolaire : « si la note est au moins 16, très bien ; sinon si au moins 14, bien ; sinon si au moins 10, passable… ». Python lit de haut en bas et s'arrête au <b>premier</b> cas vrai.</div>
+<pre class="code">
+note = 13
+
+if note >= 16:
+    print("Très bien")
+elif note >= 14:
+    print("Bien")
+elif note >= 10:
+    print("Passable")
+else:
+    print("Insuffisant")
+</pre>
+<h3>Conditions combinées</h3>
+<pre class="code">
+age = 20
+a_un_billet = True
+
+if age >= 18 and a_un_billet:
+    print("Vous pouvez entrer")
+else:
+    print("Accès refusé")
+</pre>
+<div class="quiz" data-indice="Python s'arrête au premier cas vrai : 13 est ≥ 10 mais pas ≥ 14."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Avec <code>note = 13</code> dans l'exemple « Très bien / Bien / Passable », que s'affiche-t-il ?</p><button>Bien</button><button data-ok>Passable</button><button>Très bien et Bien</button></div>
+
+<h2>2. Les boucles</h2>
+<div class="def">Une <b>boucle</b> répète plusieurs fois les mêmes instructions.</div>
+<div class="cest">compter 10 pas, ou recopier une ligne 100 fois : au lieu de l'écrire 100 fois, vous dites « répète 100 fois ».</div>
+<figure><svg viewBox="0 0 520 190" width="520" role="img" aria-label="Schéma d'une boucle">
+<g font-size="14" font-weight="700" text-anchor="middle"><rect x="190" y="8" width="140" height="34" rx="17" fill="#263238"/><text x="260" y="30" fill="#fff">Début</text>
+<polygon points="260,60 340,90 260,120 180,90" fill="#fff8dc" stroke="#e0a800" stroke-width="2"/><text x="260" y="95">Encore ?</text>
+<rect x="30" y="72" width="110" height="36" rx="8" fill="#fde2e0" stroke="#d64545" stroke-width="2"/><text x="85" y="95">Action</text>
+<rect x="380" y="72" width="110" height="36" rx="8" fill="#e7f7ec" stroke="#2e9e57" stroke-width="2"/><text x="435" y="95">Fin</text></g>
+<g stroke="#444" stroke-width="2" fill="none" marker-end="url(#a3)" class="pulse"><line x1="260" y1="42" x2="260" y2="58"/><line x1="178" y1="90" x2="142" y2="90"/><path d="M85 72 V50 H190" /><line x1="342" y1="90" x2="378" y2="90"/></g>
+<g font-size="13" font-weight="700"><text x="152" y="82" fill="#2e9e57">OUI</text><text x="352" y="82" fill="#d64545">NON</text></g>
+<text x="260" y="160" text-anchor="middle" font-size="13" fill="#555">Tant que la réponse est OUI, on refait l'action.</text></svg></figure>
+
+<h3>La boucle for : quand on sait combien de fois</h3>
+<div class="def"><code>for</code> répète des instructions un nombre de fois connu à l'avance. <code>range(5)</code> donne les nombres 0, 1, 2, 3, 4.</div>
+<div class="cest">« Fais 5 tours de terrain » : vous savez dès le départ combien de tours.</div>
+<pre class="code">
+for i in range(5):
+    print("Tour numéro", i)
+</pre>
+<p><code>range(1, 6)</code> commence à 1 et s'arrête <b>avant</b> 6. <code>range(0, 10, 2)</code> avance de 2 en 2.</p>
+<pre class="code">
+for n in range(1, 6):
+    print(n, "x 3 =", n * 3)
+
+print("---")
+for pair in range(0, 11, 2):
+    print(pair)
+</pre>
+<h3>Exemple utile : la somme de 5 jours de consommation</h3>
+<pre class="code">
+total = 0
+for jour in range(1, 6):
+    conso = float(input(f"Consommation du jour {jour} (Mo) : "))
+    total = total + conso
+print("Total :", total, "Mo")
+</pre>
+<div class="cest">un compteur de caisse : à chaque article, on ajoute son prix à un total qui grandit.</div>
+
+<h3>La boucle while : tant que la condition est vraie</h3>
+<div class="def"><code>while</code> répète tant qu'une condition est vraie. On ne sait pas forcément combien de tours il y aura.</div>
+<div class="cest">« Remplis le seau tant qu'il n'est pas plein » : on s'arrête seulement quand la condition change.</div>
+<pre class="code">
+compteur = 1
+while compteur &lt;= 5:
+    print("Compteur =", compteur)
+    compteur = compteur + 1
+print("Terminé !")
+</pre>
+<div class="attention"><b>Boucle infinie :</b> si vous oubliez <code>compteur = compteur + 1</code>, la condition reste toujours vraie et le programme ne s'arrête jamais. Pensez toujours à ce qui fera finir la boucle.</div>
+<table><tr><th>Boucle</th><th>Quand l'utiliser ?</th><th>C'est-à-dire…</th></tr><tr><td><code>for</code></td><td>Nombre de répétitions connu</td><td>« 5 tours de terrain »</td></tr><tr><td><code>while</code></td><td>On répète tant qu'une condition est vraie</td><td>« Marche jusqu'à ce que tu arrives »</td></tr></table>
+<div class="quiz" data-indice="range(3) donne 0, 1, 2."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Combien de fois <code>print("Hello")</code> s'exécute-t-il dans <code>for i in range(3):</code> ?</p><button>2 fois</button><button data-ok>3 fois</button><button>4 fois</button></div>
+
+<section class="snake-panel" id="jeu-serpent">
+<h2>Petit jeu : le serpent 🐍</h2>
+<p>Un mini-jeu pour observer les conditions, les boucles et les déplacements. Utilisez les flèches du clavier ou les boutons de direction.</p>
+<div class="snake-wrap"><div class="snake-top"><b>Mission : attraper les pommes</b><span>Score : <strong id="snakeScore">0</strong></span></div><canvas id="snakeCanvas" width="360" height="360" aria-label="Jeu du serpent"></canvas><div class="snake-controls"><button data-dir="up" aria-label="Haut">↑</button><div><button data-dir="left" aria-label="Gauche">←</button><button data-dir="down" aria-label="Bas">↓</button><button data-dir="right" aria-label="Droite">→</button></div></div><button id="snakeStart" class="snake-start">▶ Jouer / Recommencer</button><p id="snakeMessage" class="snake-message">Cliquez sur « Jouer » pour commencer.</p></div>
+<h3>Comment le jeu fonctionne ?</h3><ol><li>Le serpent avance automatiquement sur une grille.</li><li>Les flèches changent sa direction ; il faut attraper les pommes.</li><li>Chaque pomme augmente le score et allonge le serpent.</li><li>Le jeu s'arrête si le serpent touche un mur ou son propre corps.</li></ol><p><b>Le lien avec Python :</b> une boucle fait avancer le serpent, des conditions vérifient les collisions et une liste mémorise les positions de son corps.</p>
+<h3>Le même jeu à programmer en Python sur votre ordinateur</h3>
+<p>Copiez ce programme dans un fichier nommé <code>serpent.py</code>, puis ouvrez-le avec Python (IDLE ou VS Code) et exécutez-le. Il utilise le module standard <code>turtle</code>, déjà fourni avec Python. Cette version graphique s'exécute dans l'éditeur local, pas dans le petit éditeur web du cours.</p>
+<div class="local-code-head"><b>🐍 serpent.py — version locale modifiable</b><button type="button" class="copy-code" data-copy="snake-python-code">Copier le code</button></div>
+<pre id="snake-python-code" class="local-python"><code>import turtle
+import random
+
+# Fenêtre et grille
+TAILLE = 20
+LIMITE = 280
+vitesse = 120
+score = 0
+
+fenetre = turtle.Screen()
+fenetre.title("Le jeu du serpent - Python1 IISAN")
+fenetre.bgcolor("#102033")
+fenetre.setup(width=650, height=650)
+fenetre.tracer(0)
+
+# Tête du serpent
+tete = turtle.Turtle()
+tete.shape("square")
+tete.color("#35c995")
+tete.penup()
+tete.goto(0, 0)
+tete.direction = "stop"
+
+# Nourriture
+pomme = turtle.Turtle()
+pomme.shape("circle")
+pomme.color("#ffca55")
+pomme.penup()
+pomme.goto(100, 0)
+
+corps = []
+
+# Affichage du score
+affichage = turtle.Turtle()
+affichage.hideturtle()
+affichage.color("white")
+affichage.penup()
+affichage.goto(0, 285)
+
+message = turtle.Turtle()
+message.hideturtle()
+message.color("white")
+message.penup()
+message.goto(0, -300)
+message.write("Utilisez les flèches pour jouer", align="center", font=("Arial", 12, "normal"))
+
+
+def afficher_score():
+    affichage.clear()
+    affichage.write(f"Score : {score}", align="center", font=("Arial", 18, "bold"))
+
+
+def haut():
+    if tete.direction != "bas":
+        tete.direction = "haut"
+
+
+def bas():
+    if tete.direction != "haut":
+        tete.direction = "bas"
+
+
+def gauche():
+    if tete.direction != "droite":
+        tete.direction = "gauche"
+
+
+def droite():
+    if tete.direction != "gauche":
+        tete.direction = "droite"
+
+
+def deplacer():
+    x, y = tete.xcor(), tete.ycor()
+    if tete.direction == "haut":
+        tete.sety(y + TAILLE)
+    elif tete.direction == "bas":
+        tete.sety(y - TAILLE)
+    elif tete.direction == "gauche":
+        tete.setx(x - TAILLE)
+    elif tete.direction == "droite":
+        tete.setx(x + TAILLE)
+
+
+def nouvelle_pomme():
+    x = random.randrange(-LIMITE, LIMITE + TAILLE, TAILLE)
+    y = random.randrange(-LIMITE, LIMITE + TAILLE, TAILLE)
+    pomme.goto(x, y)
+
+
+def terminer_partie():
+    message.clear()
+    message.write(f"Partie terminée ! Score : {score}  |  Fermez puis relancez le programme.",
+                  align="center", font=("Arial", 12, "normal"))
+    tete.direction = "stop"
+
+
+def boucle_jeu():
+    global score
+
+    # Déplacer le corps du dernier segment vers le premier
+    for i in range(len(corps) - 1, 0, -1):
+        corps[i].goto(corps[i - 1].position())
+    if corps:
+        corps[0].goto(tete.position())
+
+    deplacer()
+
+    # Collision avec les bords
+    if abs(tete.xcor()) > LIMITE or abs(tete.ycor()) > LIMITE:
+        terminer_partie()
+        fenetre.update()
+        return
+
+    # Collision avec le corps
+    for segment in corps:
+        if tete.distance(segment) < 10:
+            terminer_partie()
+            fenetre.update()
+            return
+
+    # Le serpent mange la pomme
+    if tete.distance(pomme) < 18:
+        nouvelle_pomme()
+        segment = turtle.Turtle()
+        segment.shape("square")
+        segment.color("#269b78")
+        segment.penup()
+        corps.append(segment)
+        score += 1
+        afficher_score()
+
+    fenetre.update()
+    fenetre.ontimer(boucle_jeu, vitesse)
+
+
+# Associer les touches du clavier aux fonctions
+fenetre.listen()
+fenetre.onkeypress(haut, "Up")
+fenetre.onkeypress(bas, "Down")
+fenetre.onkeypress(gauche, "Left")
+fenetre.onkeypress(droite, "Right")
+
+afficher_score()
+boucle_jeu()
+fenetre.mainloop()</code></pre>
+</section>
+<h2>3. break, continue et pass</h2>
+<table><tr><th>Instruction</th><th>Effet</th><th>C'est-à-dire…</th></tr>
+<tr><td><code>break</code></td><td>Arrête la boucle immédiatement</td><td>Vous trouvez vos clés : vous arrêtez de les chercher</td></tr>
+<tr><td><code>continue</code></td><td>Saute le tour en cours, passe au suivant</td><td>Une mauvaise mangue dans le panier : vous la sautez et prenez la suivante</td></tr>
+<tr><td><code>pass</code></td><td>Ne fait rien (une place réservée)</td><td>Un panneau « à compléter plus tard »</td></tr></table>
+<pre class="code">
+print("--- break ---")
+for n in range(1, 10):
+    if n == 4:
+        break          # on sort de la boucle
+    print(n)
+
+print("--- continue ---")
+for n in range(1, 6):
+    if n == 3:
+        continue       # on saute le 3
+    print(n)
+
+print("--- pass ---")
+for n in range(3):
+    pass               # rien pour l'instant
+print("fini")
+</pre>
+<p><b>À vous :</b> remplacez <code>n == 4</code> par <code>n == 7</code> dans le premier bloc.</p>
+
+<h2>4. Exercices pratiques</h2>
+<div class="exo"><h3>✍️ Exercice 1 — Pair ou impair ?</h3>
+<p>Un nombre est pair si le reste de sa division par 2 vaut 0. Complétez :</p>
+<pre class="code">
+n = int(input("Un nombre : "))
+if n % 2 == 0:
+    print(n, "est pair")
+else:
+    print(n, "est impair")
+</pre></div>
+<div class="exo"><h3>✍️ Exercice 2 — Table de multiplication</h3>
+<p>Modifiez le nombre pour obtenir la table de 7.</p>
+<pre class="code">
+nombre = 5
+for i in range(1, 11):
+    print(nombre, "x", i, "=", nombre * i)
+</pre></div>
+<div class="exo"><h3>✍️ Exercice 3 — Deviner le nombre</h3>
+<p>Le programme tourne jusqu'à ce que vous trouviez. Essayez de trouver en peu de coups !</p>
+<pre class="code">
+secret = 42
+essai = 0
+while essai != secret:
+    essai = int(input("Devinez le nombre (1-100) : "))
+    if essai &lt; secret:
+        print("Trop petit")
+    elif essai &gt; secret:
+        print("Trop grand")
+print("Bravo, vous avez trouvé !")
+</pre></div>
+<div class="exo"><h3>✍️ Exercice 4 — À écrire vous-même</h3>
+<p>Affichez la somme de tous les nombres de 1 à 100. <i>Indice : une variable <code>somme = 0</code>, une boucle <code>for</code>, et <code>somme = somme + n</code>. Résultat attendu : 5050.</i></p>
+<pre class="code">
+somme = 0
+# écrivez la boucle ici
+print(somme)
+</pre></div>
+<div class="retenir"><code>if / elif / else</code> pour choisir. <code>for</code> quand on connaît le nombre de tours, <code>while</code> tant qu'une condition est vraie. <code>break</code> arrête, <code>continue</code> saute un tour, <code>pass</code> ne fait rien. N'oubliez pas les <code>:</code> et l'indentation.</div>
+<div class="nav"><a href="chapitre-02.html">← Chapitre précédent : 2</a><a href="chapitre-04.html">Chapitre suivant : 4 →</a></div></main><script src="course.js"></script></body></html>
