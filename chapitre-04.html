@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 4 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 4 · 4 h</span><h1>Structures de données</h1>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 4 — Initiation à Python</title><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head><body><header><a class="brand" href="index.html"><img src="images/python.png" alt="" width="22" height="22">COURS PYTHON 1 · IISAN</a><span class="sp"></span><nav aria-label="Chapitres"><span class="navlabel">Chapitres</span><a href="chapitre-01.html">1</a><a href="chapitre-02.html">2</a><a href="chapitre-03.html">3</a><a href="chapitre-04.html" aria-current="page">4</a><a href="chapitre-05.html">5</a><a href="chapitre-06.html">6</a><a href="chapitre-07.html">7</a><a href="chapitre-08.html">8</a></nav><a class="btn" id="pdfbtn" href="pdf/chapitre-04.pdf" download>Télécharger le PDF</a><button class="btn" id="themeBtn" type="button" aria-pressed="false">Mode sombre</button></header><main><span class="tag">Chapitre 4 · 4 h</span><h1>Structures de données</h1>
+<div class="objectifs"><b>À la fin de ce chapitre, vous saurez :</b><ul><li>ajouter des éléments à une liste et calculer dessus</li><li>lire et compléter un dictionnaire</li><li>distinguer un tuple et un ensemble</li></ul></div>
 <p>Une variable ne contient qu'<b>une seule</b> valeur. Mais un capteur de température envoie une mesure toutes les minutes, un modèle d'IA reçoit des milliers d'exemples, une analyse de données manipule des tableaux entiers. Il faut donc des « contenants » capables de ranger <b>plusieurs valeurs à la fois</b> : ce sont les <b>structures de données</b> (ou collections).</p>
 <div class="cest">la différence entre un seul tiroir et une commode entière. Chaque type de commode (liste, tuple, dictionnaire, ensemble) a sa façon de ranger.</div>
 
@@ -181,7 +182,7 @@ for r in reponses:
 print(compte)
 </pre>
 
-<div class="exo"><h3>✍️ Exercices</h3>
+<div class="exo"><h3>Exercices</h3>
 <p><b>1. IoT.</b> Voici les humidités mesurées : <code>[55, 61, 48, 70, 66]</code>. Affichez la moyenne et la valeur maximale.</p>
 <pre class="code">
 humidites = [55, 61, 48, 70, 66]
@@ -194,4 +195,41 @@ notes = [8, 14, 11, 5, 17, 10]
 </pre>
 <p><b>3. IA.</b> Créez un dictionnaire <code>etudiant</code> avec les clés <code>nom</code>, <code>age</code> et <code>moyenne</code>, puis affichez une phrase avec ces valeurs.</p></div>
 <div class="retenir">Liste <code>[ ]</code> = suite modifiable. Tuple <code>( )</code> = suite figée. Dictionnaire <code>{clé: valeur}</code> = données nommées. Ensemble <code>{ }</code> = valeurs uniques. On les parcourt avec <code>for</code> et on les filtre avec une compréhension de liste.</div>
-<div class="nav"><a href="chapitre-03.html">← Chapitre précédent : 3</a><a href="chapitre-05.html">Chapitre suivant : 5 →</a></div></main><script src="course.js"></script></body></html>
+<section class="practice-zone"><h2>Pratique guidée</h2><p class="intro">Trois exercices pour appliquer le chapitre. Remplacez chaque <code>____</code> par la bonne réponse, puis cliquez sur Vérifier : le programme est exécuté et son résultat est comparé à celui attendu. <span class="progress" data-chap="4"></span></p><div class="practice" id="c4e1" data-expected="5
+18
+13.6"><h3>Exercice 1 — Les notes d&#x27;un étudiant</h3><p class="ctx">Une liste garde plusieurs valeurs dans l'ordre.</p><ol class="consignes"><li>Ajoutez la note <code>14</code> à la liste avec <code>append</code>.</li><li>Affichez le nombre de notes, la meilleure note et la moyenne.</li></ol><pre class="code" data-lang="py">
+notes = [12, 15, 9, 18]
+notes.____(14)
+print(____(notes))
+print(max(notes))
+print(sum(notes) / len(notes))
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p><code>len()</code> compte les éléments d'une liste.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">notes = [12, 15, 9, 18]
+notes.append(14)
+print(len(notes))
+print(max(notes))
+print(sum(notes) / len(notes))</pre></details></div><div class="practice" id="c4e2" data-expected="nom : Awa
+age : 19
+filiere : IoT"><h3>Exercice 2 — La fiche étudiant</h3><p class="ctx">Un dictionnaire associe des clés à des valeurs.</p><ol class="consignes"><li>Ajoutez la clé <code>filiere</code> avec la valeur <code>IoT</code>.</li><li>Affichez chaque clé et sa valeur.</li></ol><pre class="code" data-lang="py">
+etudiant = {&quot;nom&quot;: &quot;Awa&quot;, &quot;age&quot;: 19}
+etudiant[&quot;____&quot;] = &quot;IoT&quot;
+for cle, valeur in etudiant.____():
+    print(cle, &quot;:&quot;, valeur)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>La méthode <code>items()</code> donne les couples clé / valeur.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">etudiant = {&quot;nom&quot;: &quot;Awa&quot;, &quot;age&quot;: 19}
+etudiant[&quot;filiere&quot;] = &quot;IoT&quot;
+for cle, valeur in etudiant.items():
+    print(cle, &quot;:&quot;, valeur)</pre></details></div><div class="practice" id="c4e3" data-expected="3
+12.1
+15.0"><h3>Exercice 3 — Tuple et ensemble</h3><p class="ctx">Un ensemble ne garde pas les doublons. Un tuple ne se modifie pas.</p><ol class="consignes"><li>Affichez le nombre de filières différentes de l'ensemble.</li><li>Dépaquetez le tuple en deux variables <code>x</code> et <code>y</code> et affichez-les.</li></ol><pre class="code" data-lang="py">
+filieres = {&quot;IoT&quot;, &quot;IA&quot;, &quot;Data&quot;, &quot;IoT&quot;}
+print(____(filieres))
+coord = (12.1, 15.0)
+x, y = ____
+print(x)
+print(y)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>Dans un ensemble, <code>"IoT"</code> n'est compté qu'une seule fois.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">filieres = {&quot;IoT&quot;, &quot;IA&quot;, &quot;Data&quot;, &quot;IoT&quot;}
+print(len(filieres))
+coord = (12.1, 15.0)
+x, y = coord
+print(x)
+print(y)</pre></details></div></section>
+<div class="nav"><a href="chapitre-03.html">Chapitre précédent : 3</a><a href="chapitre-05.html">Chapitre suivant : 5</a></div></main><script src="course.js"></script></body></html>

@@ -1,0 +1,38 @@
+COURS DE PYTHON1_IISAN
+La programmation est un plaisir.
+Conçu par REMADJI RUTH — COURS PYTHON 1 30H
+Durée : 30 heures (15 h CM, 7 h TD, 8 h TP)
+
+CONTENU
+- 8 chapitres progressifs pour débutants.
+- Éditeurs Python modifiables et exécutables dans le navigateur grâce à Pyodide.
+- Activités à choix : une réponse incorrecte est refusée et l'étudiant peut réessayer ; une réponse correcte est acceptée.
+- Navigation dans l'ordre des chapitres 1 à 8.
+- Mini-jeu du serpent et explication de son fonctionnement.
+- Code complet du jeu en Python avec turtle, à copier dans un fichier serpent.py et à exécuter localement avec Python.
+
+OUVERTURE SOUS WINDOWS
+1. Décompresser toute l'archive dans un dossier.
+2. Ouvrir le dossier « cours de Python1_IISAN ».
+3. Double-cliquer sur « Lancer le cours.bat ».
+4. Le navigateur ouvre le cours.
+5. Dans les chapitres, modifier le code et cliquer sur « Exécuter ».
+
+JEU DU SERPENT EN PYTHON LOCAL
+- Dans le chapitre 3, copier le code serpent.py.
+- Le coller dans IDLE, VS Code ou un autre éditeur Python.
+- Enregistrer le fichier sous serpent.py et l'exécuter avec Python 3.
+- Le module turtle est fourni avec les installations classiques de Python.
+- Ce programme turtle s'exécute dans un environnement Python de bureau, pas dans l'éditeur web Pyodide.
+
+REPARTITION DES 30 HEURES
+Chapitre 1 : 4 h ; chapitre 2 : 4 h ; chapitre 3 : 4 h ; chapitre 4 : 4 h ;
+chapitre 5 : 3 h ; chapitre 6 : 4 h ; chapitre 7 : 3 h ; chapitre 8 : 4 h.
+Total : 30 h (CM 15 h, TD 7 h, TP 8 h).
+
+HEBERGEMENT EN LIGNE (lien a partager)
+- Mettre tout le contenu du dossier (index.html a la racine) sur GitHub Pages, Netlify ou Cloudflare Pages. Les fichiers serveur.py et « Lancer le cours.bat » ne servent que pour l'usage local.
+
+PRATIQUE GUIDEE
+- Chaque chapitre se termine par 3 exercices a completer (remplacer les ____), avec bouton Verifier, indice et solution. Les reussites sont gardees dans le navigateur de l'etudiant.
+- Les PDF a telecharger sont dans le dossier « pdf » (un par chapitre + le cours complet).

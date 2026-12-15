@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 1 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 1 · 4 h</span><h1>Introduction à la programmation et à Python</h1>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 1 — Initiation à Python</title><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head><body><header><a class="brand" href="index.html"><img src="images/python.png" alt="" width="22" height="22">COURS PYTHON 1 · IISAN</a><span class="sp"></span><nav aria-label="Chapitres"><span class="navlabel">Chapitres</span><a href="chapitre-01.html" aria-current="page">1</a><a href="chapitre-02.html">2</a><a href="chapitre-03.html">3</a><a href="chapitre-04.html">4</a><a href="chapitre-05.html">5</a><a href="chapitre-06.html">6</a><a href="chapitre-07.html">7</a><a href="chapitre-08.html">8</a></nav><a class="btn" id="pdfbtn" href="pdf/chapitre-01.pdf" download>Télécharger le PDF</a><button class="btn" id="themeBtn" type="button" aria-pressed="false">Mode sombre</button></header><main><span class="tag">Chapitre 1 · 4 h</span><h1>Introduction à la programmation et à Python</h1>
+<div class="objectifs"><b>À la fin de ce chapitre, vous saurez :</b><ul><li>afficher du texte avec print()</li><li>stocker une valeur dans une variable</li><li>faire un petit calcul et en afficher le résultat</li></ul></div>
 <p>Bienvenue ! Ce cours part de zéro. Vous n'avez <b>pas besoin</b> de savoir programmer : chaque idée est expliquée simplement, puis illustrée par un exemple de la vie courante. Partout où vous voyez un éditeur noir, vous pouvez <b>modifier le code et cliquer sur « Exécuter »</b>.</p>
 
 <h2>1. Python : d'où vient-il et pourquoi l'apprendre ?</h2>
@@ -18,12 +19,12 @@
 <h3>À quoi sert Python ?</h3>
 <figure><svg viewBox="0 0 640 200" width="640" role="img" aria-label="Domaines d'utilisation de Python">
 <g stroke="#9bb" stroke-width="2"><line x1="276" y1="100" x2="150" y2="50"/><line x1="276" y1="100" x2="150" y2="150"/><line x1="364" y1="100" x2="490" y2="50"/><line x1="364" y1="100" x2="490" y2="150"/></g>
-<circle cx="320" cy="100" r="46" fill="#306998"/><text x="320" y="98" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Python</text><text x="320" y="122" text-anchor="middle" font-size="20">🐍</text>
+<circle cx="320" cy="100" r="46" fill="#306998"/><text x="320" y="98" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">Python</text>
 <g font-size="14" text-anchor="middle" font-weight="600">
-<rect x="60" y="28" width="180" height="44" rx="10" fill="#e8f1fb" stroke="#306998"/><text x="150" y="55">🌐 Sites web</text>
-<rect x="60" y="128" width="180" height="44" rx="10" fill="#e8f1fb" stroke="#306998"/><text x="150" y="155">📊 Analyse de données</text>
-<rect x="400" y="28" width="180" height="44" rx="10" fill="#fff8dc" stroke="#e0a800"/><text x="490" y="55">🤖 Intelligence artificielle</text>
-<rect x="400" y="128" width="180" height="44" rx="10" fill="#fff8dc" stroke="#e0a800"/><text x="490" y="155">📡 Objets connectés (IoT)</text></g></svg>
+<rect x="60" y="28" width="180" height="44" rx="10" fill="#e8f1fb" stroke="#306998"/><text x="150" y="55">Sites web</text>
+<rect x="60" y="128" width="180" height="44" rx="10" fill="#e8f1fb" stroke="#306998"/><text x="150" y="155">Analyse de données</text>
+<rect x="400" y="28" width="180" height="44" rx="10" fill="#fff8dc" stroke="#e0a800"/><text x="490" y="55">Intelligence artificielle</text>
+<rect x="400" y="128" width="180" height="44" rx="10" fill="#fff8dc" stroke="#e0a800"/><text x="490" y="155">Objets connectés (IoT)</text></g></svg>
 <figcaption>Python est « universel » : il n'est pas réservé à un seul domaine.</figcaption></figure>
 <table><tr><th>Domaine</th><th>Exemples d'utilisation</th></tr>
 <tr><td>IoT</td><td>Lire des capteurs, traiter des mesures, automatiser des appareils</td></tr>
@@ -145,7 +146,7 @@ print(int("1011", 2))   # binaire vers décimal
 print(bin(13))          # décimal vers binaire (0b = préfixe binaire)
 </pre>
 <div class="quiz" data-indice="Additionnez 4 + 1."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Que vaut le nombre binaire 101 en décimal ?</p><button>3</button><button data-ok>5</button><button>7</button></div>
-<div class="exo"><h3>✍️ Exercices</h3><p>1) Convertir en décimal : 101, 110, 1111, 1001. &nbsp; 2) Convertir en binaire : 5, 7, 10, 15. <i>Vérifiez vos réponses dans l'éditeur ci-dessus avec <code>int("101", 2)</code> et <code>bin(5)</code>.</i></p></div>
+<div class="exo"><h3>Exercices</h3><p>1) Convertir en décimal : 101, 110, 1111, 1001. &nbsp; 2) Convertir en binaire : 5, 7, 10, 15. <i>Vérifiez vos réponses dans l'éditeur ci-dessus avec <code>int("101", 2)</code> et <code>bin(5)</code>.</i></p></div>
 
 <h3>Logique booléenne : vrai ou faux</h3>
 <div class="def">Un booléen n'a que deux valeurs possibles : <code>True</code> (vrai) et <code>False</code> (faux). Il sert à répondre à une question par oui ou non.</div>
@@ -206,4 +207,29 @@ print(2 + 3)     # calcule, puis affiche 5
 </pre>
 <div class="quiz" data-indice="Les guillemets transforment tout en texte."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Que fait <code>print("4 + 4")</code> ?</p><button data-ok>Affiche 4 + 4</button><button>Affiche 8</button><button>Provoque une erreur</button></div>
 <div class="retenir">Python = langage simple et libre. Un programme est un algorithme traduit pour l'ordinateur. Les variables sont des boîtes étiquetées. Le binaire est le langage de la machine. <code>print()</code> affiche, <code>#</code> commente.</div>
-<div class="nav"><span class="nav-start">Début du parcours</span><a href="chapitre-02.html">Chapitre suivant : 2 →</a></div></main><script src="course.js"></script></body></html>
+<section class="practice-zone"><h2>Pratique guidée</h2><p class="intro">Trois exercices pour appliquer le chapitre. Remplacez chaque <code>____</code> par la bonne réponse, puis cliquez sur Vérifier : le programme est exécuté et son résultat est comparé à celui attendu. <span class="progress" data-chap="1"></span></p><div class="practice" id="c1e1" data-expected="Bonjour IISAN
+Je débute en Python"><h3>Exercice 1 — Votre premier script</h3><p class="ctx">Chaque séance commence par un message d'accueil. Vous allez écrire le script qui l'affiche.</p><ol class="consignes"><li>Affichez le texte <code>Bonjour IISAN</code>.</li><li>Affichez ensuite le texte <code>Je débute en Python</code>.</li></ol><pre class="code" data-lang="py">
+____(&quot;Bonjour IISAN&quot;)
+____(&quot;Je débute en Python&quot;)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>La fonction qui affiche du texte à l'écran s'appelle <code>print</code>.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">print(&quot;Bonjour IISAN&quot;)
+print(&quot;Je débute en Python&quot;)</pre></details></div><div class="practice" id="c1e2" data-expected="Python 1
+30"><h3>Exercice 2 — Stocker puis afficher</h3><p class="ctx">Une variable garde une valeur en mémoire pour la réutiliser plus loin.</p><ol class="consignes"><li>Complétez la variable <code>cours</code> avec le texte <code>Python 1</code>.</li><li>Complétez la variable <code>heures</code> avec le nombre <code>30</code>.</li><li>Affichez <code>cours</code>, puis <code>heures</code>.</li></ol><pre class="code" data-lang="py">
+cours = &quot;____&quot;
+heures = ____
+print(____)
+print(____)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>Un texte s'écrit entre guillemets, un nombre s'écrit sans guillemets.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">cours = &quot;Python 1&quot;
+heures = 30
+print(cours)
+print(heures)</pre></details></div><div class="practice" id="c1e3" data-expected="30"><h3>Exercice 3 — Un commentaire et un calcul</h3><p class="ctx">Le cours compte 15 séances de 2 heures. Python peut faire le calcul à votre place.</p><ol class="consignes"><li>Complétez le calcul du total d'heures avec une multiplication.</li><li>Affichez le total.</li></ol><pre class="code" data-lang="py">
+# Nombre de séances et durée d&#x27;une séance
+seances = 15
+duree = 2
+total = ____
+____(total)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>La multiplication s'écrit avec le signe <code>*</code>.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode"># Nombre de séances et durée d&#x27;une séance
+seances = 15
+duree = 2
+total = seances * duree
+print(total)</pre></details></div></section>
+<div class="nav"><span class="nav-start">Début du parcours</span><a href="chapitre-02.html">Chapitre suivant : 2</a></div></main><script src="course.js"></script></body></html>

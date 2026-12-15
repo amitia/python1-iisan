@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 2 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 2 · 4 h</span><h1>Variables et types de données</h1>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 2 — Initiation à Python</title><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head><body><header><a class="brand" href="index.html"><img src="images/python.png" alt="" width="22" height="22">COURS PYTHON 1 · IISAN</a><span class="sp"></span><nav aria-label="Chapitres"><span class="navlabel">Chapitres</span><a href="chapitre-01.html">1</a><a href="chapitre-02.html" aria-current="page">2</a><a href="chapitre-03.html">3</a><a href="chapitre-04.html">4</a><a href="chapitre-05.html">5</a><a href="chapitre-06.html">6</a><a href="chapitre-07.html">7</a><a href="chapitre-08.html">8</a></nav><a class="btn" id="pdfbtn" href="pdf/chapitre-02.pdf" download>Télécharger le PDF</a><button class="btn" id="themeBtn" type="button" aria-pressed="false">Mode sombre</button></header><main><span class="tag">Chapitre 2 · 4 h</span><h1>Variables et types de données</h1>
+<div class="objectifs"><b>À la fin de ce chapitre, vous saurez :</b><ul><li>reconnaître les types int, float, str et bool</li><li>convertir une valeur d'un type à un autre</li><li>afficher une phrase avec une valeur calculée (f-string)</li></ul></div>
 <p>Dans ce chapitre, vous apprenez à <b>mémoriser des informations</b> (un nom, une note, un prix) et à faire des calculs avec elles. C'est la base de tout programme.</p>
 
 <h2>1. Déclaration et affectation</h2>
@@ -129,7 +130,7 @@ print(not (note >= 10))                 # False : l'inverse
 </pre>
 <p><b>À vous :</b> changez <code>presence</code> à <code>50</code> et regardez la 2e ligne.</p>
 
-<div class="exo"><h3>✍️ Exercices</h3>
+<div class="exo"><h3>Exercices</h3>
 <p><b>1.</b> Complétez le programme pour afficher l'aire d'un rectangle de longueur 8 et de largeur 5.</p>
 <pre class="code">
 longueur = 8
@@ -143,4 +144,38 @@ celsius = 25
 </pre>
 <p><b>3.</b> Un élève a 12, 15 et 9. Calculez sa moyenne et affichez-la avec une phrase.</p></div>
 <div class="retenir">Variable = boîte étiquetée. Types : <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>. <code>input()</code> donne du texte, donc on convertit avec <code>int()</code> ou <code>float()</code>. <code>=</code> range, <code>==</code> compare.</div>
-<div class="nav"><a href="chapitre-01.html">← Chapitre précédent : 1</a><a href="chapitre-03.html">Chapitre suivant : 3 →</a></div></main><script src="course.js"></script></body></html>
+<section class="practice-zone"><h2>Pratique guidée</h2><p class="intro">Trois exercices pour appliquer le chapitre. Remplacez chaque <code>____</code> par la bonne réponse, puis cliquez sur Vérifier : le programme est exécuté et son résultat est comparé à celui attendu. <span class="progress" data-chap="2"></span></p><div class="practice" id="c2e1" data-expected="&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;
+&lt;class &#x27;str&#x27;&gt;
+&lt;class &#x27;bool&#x27;&gt;"><h3>Exercice 1 — Quel est le type ?</h3><p class="ctx">Python range chaque valeur dans un type. La fonction <code>type()</code> permet de le voir.</p><ol class="consignes"><li>Pour chaque variable, affichez son type avec <code>type()</code>.</li></ol><pre class="code" data-lang="py">
+age = 19
+taille = 1.75
+nom = &quot;Awa&quot;
+inscrit = True
+print(type(____))
+print(type(____))
+print(type(____))
+print(type(____))
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>Mettez simplement le nom de la variable entre les parenthèses de <code>type()</code>.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">age = 19
+taille = 1.75
+nom = &quot;Awa&quot;
+inscrit = True
+print(type(age))
+print(type(taille))
+print(type(nom))
+print(type(inscrit))</pre></details></div><div class="practice" id="c2e2" data-expected="15.5"><h3>Exercice 2 — Convertir un texte en nombre</h3><p class="ctx">Une note lue dans un fichier arrive sous forme de texte. Il faut la convertir avant de calculer.</p><ol class="consignes"><li>Convertissez <code>note_texte</code> en nombre décimal avec <code>float()</code>.</li><li>Ajoutez le bonus à la note et affichez le résultat.</li></ol><pre class="code" data-lang="py">
+note_texte = &quot;14.5&quot;
+bonus = 1
+note = ____(note_texte)
+print(note ____ bonus)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p><code>float()</code> transforme un texte comme <code>"14.5"</code> en nombre décimal.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">note_texte = &quot;14.5&quot;
+bonus = 1
+note = float(note_texte)
+print(note + bonus)</pre></details></div><div class="practice" id="c2e3" data-expected="Moussa a 13.5 de moyenne"><h3>Exercice 3 — Une phrase avec les valeurs</h3><p class="ctx">Une f-string insère des variables dans une phrase. Le format <code>:.1f</code> garde une décimale.</p><ol class="consignes"><li>Complétez la f-string pour afficher la moyenne avec une décimale.</li></ol><pre class="code" data-lang="py">
+nom = &quot;Moussa&quot;
+moyenne = 13.456
+print(f&quot;{nom} a {____:.1f} de moyenne&quot;)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>Entre les accolades, mettez le nom de la variable à afficher.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">nom = &quot;Moussa&quot;
+moyenne = 13.456
+print(f&quot;{nom} a {moyenne:.1f} de moyenne&quot;)</pre></details></div></section>
+<div class="nav"><a href="chapitre-01.html">Chapitre précédent : 1</a><a href="chapitre-03.html">Chapitre suivant : 3</a></div></main><script src="course.js"></script></body></html>

@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 3 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 3 · 4 h</span><h1>Structures de contrôle</h1>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 3 — Initiation à Python</title><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head><body><header><a class="brand" href="index.html"><img src="images/python.png" alt="" width="22" height="22">COURS PYTHON 1 · IISAN</a><span class="sp"></span><nav aria-label="Chapitres"><span class="navlabel">Chapitres</span><a href="chapitre-01.html">1</a><a href="chapitre-02.html">2</a><a href="chapitre-03.html" aria-current="page">3</a><a href="chapitre-04.html">4</a><a href="chapitre-05.html">5</a><a href="chapitre-06.html">6</a><a href="chapitre-07.html">7</a><a href="chapitre-08.html">8</a></nav><a class="btn" id="pdfbtn" href="pdf/chapitre-03.pdf" download>Télécharger le PDF</a><button class="btn" id="themeBtn" type="button" aria-pressed="false">Mode sombre</button></header><main><span class="tag">Chapitre 3 · 4 h</span><h1>Structures de contrôle</h1>
+<div class="objectifs"><b>À la fin de ce chapitre, vous saurez :</b><ul><li>choisir entre plusieurs cas avec if, elif et else</li><li>répéter une action avec une boucle for et range()</li><li>répéter tant qu'une condition est vraie avec while</li></ul></div>
 <p>Jusqu'ici, nos programmes allaient tout droit, ligne après ligne. Dans ce chapitre, vous apprenez à <b>faire des choix</b> (conditions) et à <b>répéter des actions</b> (boucles). C'est ce qui rend un programme intelligent et utile.</p>
 <div class="attention">Rappel : en Python, ce qui est « à l'intérieur » d'un <code>if</code> ou d'une boucle est <b>décalé de 4 espaces</b> (indentation) et la ligne d'en-tête se termine par <code>:</code>.</div>
 
@@ -29,9 +30,9 @@ else:
 <pre class="code">battery = 15
 
 if battery &lt; 20:
-    print("Batterie faible : recharge nécessaire 🔋")
+    print("Batterie faible : recharge nécessaire")
 else:
-    print("Batterie suffisante : fonctionnement normal ✅")</pre>
+    print("Batterie suffisante : fonctionnement normal")</pre>
 <p><b>Essayez :</b> remplacez <code>15</code> par <code>65</code>, puis exécutez à nouveau. Observez le changement de résultat.</p>
 <h3>Plusieurs cas : elif</h3>
 <div class="cest">le bulletin scolaire : « si la note est au moins 16, très bien ; sinon si au moins 14, bien ; sinon si au moins 10, passable… ». Python lit de haut en bas et s'arrête au <b>premier</b> cas vrai.</div>
@@ -112,13 +113,13 @@ print("Terminé !")
 <div class="quiz" data-indice="range(3) donne 0, 1, 2."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Combien de fois <code>print("Hello")</code> s'exécute-t-il dans <code>for i in range(3):</code> ?</p><button>2 fois</button><button data-ok>3 fois</button><button>4 fois</button></div>
 
 <section class="snake-panel" id="jeu-serpent">
-<h2>Petit jeu : le serpent 🐍</h2>
+<h2>Petit jeu : le serpent</h2>
 <p>Un mini-jeu pour observer les conditions, les boucles et les déplacements. Utilisez les flèches du clavier ou les boutons de direction.</p>
-<div class="snake-wrap"><div class="snake-top"><b>Mission : attraper les pommes</b><span>Score : <strong id="snakeScore">0</strong></span></div><canvas id="snakeCanvas" width="360" height="360" aria-label="Jeu du serpent"></canvas><div class="snake-controls"><button data-dir="up" aria-label="Haut">↑</button><div><button data-dir="left" aria-label="Gauche">←</button><button data-dir="down" aria-label="Bas">↓</button><button data-dir="right" aria-label="Droite">→</button></div></div><button id="snakeStart" class="snake-start">▶ Jouer / Recommencer</button><p id="snakeMessage" class="snake-message">Cliquez sur « Jouer » pour commencer.</p></div>
+<div class="snake-wrap"><div class="snake-top"><b>Mission : attraper les pommes</b><span>Score : <strong id="snakeScore">0</strong></span></div><canvas id="snakeCanvas" width="360" height="360" aria-label="Jeu du serpent"></canvas><div class="snake-controls"><button data-dir="up" aria-label="Haut">↑</button><div><button data-dir="left" aria-label="Gauche">←</button><button data-dir="down" aria-label="Bas">↓</button><button data-dir="right" aria-label="Droite">→</button></div></div><button id="snakeStart" class="snake-start">Jouer / Recommencer</button><p id="snakeMessage" class="snake-message">Cliquez sur « Jouer » pour commencer.</p></div>
 <h3>Comment le jeu fonctionne ?</h3><ol><li>Le serpent avance automatiquement sur une grille.</li><li>Les flèches changent sa direction ; il faut attraper les pommes.</li><li>Chaque pomme augmente le score et allonge le serpent.</li><li>Le jeu s'arrête si le serpent touche un mur ou son propre corps.</li></ol><p><b>Le lien avec Python :</b> une boucle fait avancer le serpent, des conditions vérifient les collisions et une liste mémorise les positions de son corps.</p>
 <h3>Le même jeu à programmer en Python sur votre ordinateur</h3>
 <p>Copiez ce programme dans un fichier nommé <code>serpent.py</code>, puis ouvrez-le avec Python (IDLE ou VS Code) et exécutez-le. Il utilise le module standard <code>turtle</code>, déjà fourni avec Python. Cette version graphique s'exécute dans l'éditeur local, pas dans le petit éditeur web du cours.</p>
-<div class="local-code-head"><b>🐍 serpent.py — version locale modifiable</b><button type="button" class="copy-code" data-copy="snake-python-code">Copier le code</button></div>
+<div class="local-code-head"><b>serpent.py — version locale modifiable</b><button type="button" class="copy-code" data-copy="snake-python-code">Copier le code</button></div>
 <pre id="snake-python-code" class="local-python"><code>import turtle
 import random
 
@@ -292,7 +293,7 @@ print("fini")
 <p><b>À vous :</b> remplacez <code>n == 4</code> par <code>n == 7</code> dans le premier bloc.</p>
 
 <h2>4. Exercices pratiques</h2>
-<div class="exo"><h3>✍️ Exercice 1 — Pair ou impair ?</h3>
+<div class="exo"><h3>Exercice 1 — Pair ou impair ?</h3>
 <p>Un nombre est pair si le reste de sa division par 2 vaut 0. Complétez :</p>
 <pre class="code">
 n = int(input("Un nombre : "))
@@ -301,14 +302,14 @@ if n % 2 == 0:
 else:
     print(n, "est impair")
 </pre></div>
-<div class="exo"><h3>✍️ Exercice 2 — Table de multiplication</h3>
+<div class="exo"><h3>Exercice 2 — Table de multiplication</h3>
 <p>Modifiez le nombre pour obtenir la table de 7.</p>
 <pre class="code">
 nombre = 5
 for i in range(1, 11):
     print(nombre, "x", i, "=", nombre * i)
 </pre></div>
-<div class="exo"><h3>✍️ Exercice 3 — Deviner le nombre</h3>
+<div class="exo"><h3>Exercice 3 — Deviner le nombre</h3>
 <p>Le programme tourne jusqu'à ce que vous trouviez. Essayez de trouver en peu de coups !</p>
 <pre class="code">
 secret = 42
@@ -321,7 +322,7 @@ while essai != secret:
         print("Trop grand")
 print("Bravo, vous avez trouvé !")
 </pre></div>
-<div class="exo"><h3>✍️ Exercice 4 — À écrire vous-même</h3>
+<div class="exo"><h3>Exercice 4 — À écrire vous-même</h3>
 <p>Affichez la somme de tous les nombres de 1 à 100. <i>Indice : une variable <code>somme = 0</code>, une boucle <code>for</code>, et <code>somme = somme + n</code>. Résultat attendu : 5050.</i></p>
 <pre class="code">
 somme = 0
@@ -329,4 +330,43 @@ somme = 0
 print(somme)
 </pre></div>
 <div class="retenir"><code>if / elif / else</code> pour choisir. <code>for</code> quand on connaît le nombre de tours, <code>while</code> tant qu'une condition est vraie. <code>break</code> arrête, <code>continue</code> saute un tour, <code>pass</code> ne fait rien. N'oubliez pas les <code>:</code> et l'indentation.</div>
-<div class="nav"><a href="chapitre-02.html">← Chapitre précédent : 2</a><a href="chapitre-04.html">Chapitre suivant : 4 →</a></div></main><script src="course.js"></script></body></html>
+<section class="practice-zone"><h2>Pratique guidée</h2><p class="intro">Trois exercices pour appliquer le chapitre. Remplacez chaque <code>____</code> par la bonne réponse, puis cliquez sur Vérifier : le programme est exécuté et son résultat est comparé à celui attendu. <span class="progress" data-chap="3"></span></p><div class="practice" id="c3e1" data-expected="Passable"><h3>Exercice 1 — La mention</h3><p class="ctx">Selon la note, le jury donne une mention. Les conditions sont testées de haut en bas.</p><ol class="consignes"><li>Ajoutez les conditions manquantes pour obtenir la mention.</li><li>Avec une note de 13, le programme doit afficher <code>Passable</code>.</li></ol><pre class="code" data-lang="py">
+note = 13
+if note &gt;= 16:
+    print(&quot;Très bien&quot;)
+____ note &gt;= 14:
+    print(&quot;Bien&quot;)
+____ note &gt;= 10:
+    print(&quot;Passable&quot;)
+____:
+    print(&quot;Ajourné&quot;)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>Après le premier <code>if</code>, on enchaîne des <code>elif</code>. Le dernier cas est un <code>else</code>.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">note = 13
+if note &gt;= 16:
+    print(&quot;Très bien&quot;)
+elif note &gt;= 14:
+    print(&quot;Bien&quot;)
+elif note &gt;= 10:
+    print(&quot;Passable&quot;)
+else:
+    print(&quot;Ajourné&quot;)</pre></details></div><div class="practice" id="c3e2" data-expected="2
+4
+6
+8
+10"><h3>Exercice 2 — Les nombres pairs</h3><p class="ctx">Un nombre est pair si le reste de sa division par 2 est nul.</p><ol class="consignes"><li>Parcourez les nombres de 1 à 10 inclus.</li><li>Affichez seulement les nombres pairs.</li></ol><pre class="code" data-lang="py">
+for i in range(1, ____):
+    if i % 2 == ____:
+        print(i)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p><code>range(1, 11)</code> s'arrête avant 11. L'opérateur <code>%</code> donne le reste d'une division.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">for i in range(1, 11):
+    if i % 2 == 0:
+        print(i)</pre></details></div><div class="practice" id="c3e3" data-expected="22
+24
+26"><h3>Exercice 3 — Le capteur chauffe</h3><p class="ctx">Un capteur est à 20 degrés et monte de 2 degrés à chaque mesure, jusqu'à atteindre 26.</p><ol class="consignes"><li>Complétez la condition de la boucle.</li><li>Augmentez la température de 2 à chaque tour.</li><li>Le programme affiche chaque nouvelle température.</li></ol><pre class="code" data-lang="py">
+temperature = 20
+while temperature ____ 26:
+    temperature ____ 2
+    print(temperature)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>La boucle continue tant que la température est <b>inférieure</b> à 26. <code>+=</code> ajoute à la variable.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">temperature = 20
+while temperature &lt; 26:
+    temperature += 2
+    print(temperature)</pre></details></div></section>
+<div class="nav"><a href="chapitre-02.html">Chapitre précédent : 2</a><a href="chapitre-04.html">Chapitre suivant : 4</a></div></main><script src="course.js"></script></body></html>

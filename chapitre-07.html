@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 7 — Erreurs et exceptions</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-06.html">← Ch.6</a><a href="chapitre-08.html">Ch.8 →</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 7 · 3 h</span><h1>Erreurs et exceptions : apprendre à réagir</h1><p>Un programme ne fonctionne pas toujours du premier coup. Une donnée inattendue, un fichier absent ou une faute de syntaxe peuvent interrompre son exécution. Un bon programmeur apprend à lire les messages d'erreur et à prévoir les situations possibles.</p>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 7 — Erreurs et exceptions</title><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head><body><header><a class="brand" href="index.html"><img src="images/python.png" alt="" width="22" height="22">COURS PYTHON 1 · IISAN</a><span class="sp"></span><nav aria-label="Chapitres"><span class="navlabel">Chapitres</span><a href="chapitre-01.html">1</a><a href="chapitre-02.html">2</a><a href="chapitre-03.html">3</a><a href="chapitre-04.html">4</a><a href="chapitre-05.html">5</a><a href="chapitre-06.html">6</a><a href="chapitre-07.html" aria-current="page">7</a><a href="chapitre-08.html">8</a></nav><a class="btn" id="pdfbtn" href="pdf/chapitre-07.pdf" download>Télécharger le PDF</a><button class="btn" id="themeBtn" type="button" aria-pressed="false">Mode sombre</button></header><main><span class="tag">Chapitre 7 · 3 h</span><h1>Erreurs et exceptions : apprendre à réagir</h1><div class="objectifs"><b>À la fin de ce chapitre, vous saurez :</b><ul><li>intercepter une erreur avec try et except</li><li>renvoyer une valeur de secours quand une erreur survient</li><li>utiliser else et finally</li></ul></div>
+<p>Un programme ne fonctionne pas toujours du premier coup. Une donnée inattendue, un fichier absent ou une faute de syntaxe peuvent interrompre son exécution. Un bon programmeur apprend à lire les messages d'erreur et à prévoir les situations possibles.</p>
 <h2>1. Reconnaître les grandes familles d'erreurs</h2><table><tr><th>Type</th><th>Ce qui se passe</th><th>Exemple courant</th></tr><tr><td>Erreur de syntaxe</td><td>Python ne peut pas lire l'instruction.</td><td>Oublier les deux-points après <code>if</code>.</td></tr><tr><td>Erreur d'exécution</td><td>Le programme démarre, puis rencontre un problème.</td><td>Diviser par zéro ou ouvrir un fichier absent.</td></tr><tr><td>Erreur logique</td><td>Le programme s'exécute mais donne un mauvais résultat.</td><td>Calculer une moyenne avec le mauvais diviseur.</td></tr></table>
 <div class="cest">Un message d'erreur ressemble à un voyant sur un tableau de bord : il indique qu'il faut vérifier quelque chose, pas que tout le véhicule est perdu.</div>
 <h3>Observer une erreur sans paniquer</h3><pre class="code">
@@ -52,4 +53,47 @@ try:
 except ValueError:
     print("Saisissez un nombre, par exemple 14.5.")
 </pre></div><div class="quiz" data-indice="ValueError signale une valeur qui ne peut pas être convertie dans le type demandé."><div class="choose-title">Choisir un élément ici</div><p class="choice-instruction">Lis la situation, puis sélectionne une seule réponse. Une réponse incorrecte sera refusée : tu pourras réessayer.</p><p>Quelle exception est adaptée à int("bonjour") ?</p><button>ZeroDivisionError</button><button data-ok>ValueError</button><button>FileNotFoundError</button></div>
-<div class="retenir">Une exception est un événement qui perturbe le déroulement normal du programme. <code>try</code>, <code>except</code>, <code>else</code> et <code>finally</code> permettent de prévoir une réaction claire.</div><div class="nav"><a href="chapitre-06.html">← Chapitre précédent : 6</a><a href="chapitre-08.html">Chapitre suivant : 8 →</a></div></main><script src="course.js"></script></body></html>
+<div class="retenir">Une exception est un événement qui perturbe le déroulement normal du programme. <code>try</code>, <code>except</code>, <code>else</code> et <code>finally</code> permettent de prévoir une réaction claire.</div><section class="practice-zone"><h2>Pratique guidée</h2><p class="intro">Trois exercices pour appliquer le chapitre. Remplacez chaque <code>____</code> par la bonne réponse, puis cliquez sur Vérifier : le programme est exécuté et son résultat est comparé à celui attendu. <span class="progress" data-chap="7"></span></p><div class="practice" id="c7e1" data-expected="Ce n&#x27;est pas un nombre"><h3>Exercice 1 — Un texte qui n&#x27;est pas un nombre</h3><p class="ctx">Convertir <code>"abc"</code> en entier provoque une erreur. Le programme ne doit pas s'arrêter.</p><ol class="consignes"><li>Interceptez l'erreur <code>ValueError</code>.</li><li>Affichez le message <code>Ce n'est pas un nombre</code>.</li></ol><pre class="code" data-lang="py">
+try:
+    nombre = int(&quot;abc&quot;)
+____ ValueError:
+    print(&quot;Ce n&#x27;est pas un nombre&quot;)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>Le bloc qui traite l'erreur commence par <code>except</code>.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">try:
+    nombre = int(&quot;abc&quot;)
+except ValueError:
+    print(&quot;Ce n&#x27;est pas un nombre&quot;)</pre></details></div><div class="practice" id="c7e2" data-expected="5.0
+None"><h3>Exercice 2 — Diviser sans planter</h3><p class="ctx">Diviser par zéro est impossible. La fonction renvoie <code>None</code> dans ce cas.</p><ol class="consignes"><li>Interceptez <code>ZeroDivisionError</code>.</li><li>Renvoyez <code>None</code> quand la division est impossible.</li></ol><pre class="code" data-lang="py">
+def diviser(a, b):
+    try:
+        return a / b
+    except ____:
+        return ____
+
+print(diviser(10, 2))
+print(diviser(1, 0))
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p><code>None</code> signifie « pas de valeur ».</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">def diviser(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return None
+
+print(diviser(10, 2))
+print(diviser(1, 0))</pre></details></div><div class="practice" id="c7e3" data-expected="Conversion réussie
+Fin"><h3>Exercice 3 — else et finally</h3><p class="ctx"><code>else</code> s'exécute si tout s'est bien passé. <code>finally</code> s'exécute toujours.</p><ol class="consignes"><li>Complétez le bloc qui s'exécute quand il n'y a pas d'erreur.</li><li>Complétez le bloc qui s'exécute dans tous les cas.</li></ol><pre class="code" data-lang="py">
+try:
+    valeur = int(&quot;42&quot;)
+except ValueError:
+    print(&quot;Erreur&quot;)
+____:
+    print(&quot;Conversion réussie&quot;)
+____:
+    print(&quot;Fin&quot;)
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>Le résultat attendu affiche deux lignes : la réussite, puis la fin.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">try:
+    valeur = int(&quot;42&quot;)
+except ValueError:
+    print(&quot;Erreur&quot;)
+else:
+    print(&quot;Conversion réussie&quot;)
+finally:
+    print(&quot;Fin&quot;)</pre></details></div></section>
+<div class="nav"><a href="chapitre-06.html">Chapitre précédent : 6</a><a href="chapitre-08.html">Chapitre suivant : 8</a></div></main><script src="course.js"></script></body></html>

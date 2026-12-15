@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 5 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 5 · 3 h</span><h1>Fonctions et modularité</h1>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 5 — Initiation à Python</title><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head><body><header><a class="brand" href="index.html"><img src="images/python.png" alt="" width="22" height="22">COURS PYTHON 1 · IISAN</a><span class="sp"></span><nav aria-label="Chapitres"><span class="navlabel">Chapitres</span><a href="chapitre-01.html">1</a><a href="chapitre-02.html">2</a><a href="chapitre-03.html">3</a><a href="chapitre-04.html">4</a><a href="chapitre-05.html" aria-current="page">5</a><a href="chapitre-06.html">6</a><a href="chapitre-07.html">7</a><a href="chapitre-08.html">8</a></nav><a class="btn" id="pdfbtn" href="pdf/chapitre-05.pdf" download>Télécharger le PDF</a><button class="btn" id="themeBtn" type="button" aria-pressed="false">Mode sombre</button></header><main><span class="tag">Chapitre 5 · 3 h</span><h1>Fonctions et modularité</h1>
+<div class="objectifs"><b>À la fin de ce chapitre, vous saurez :</b><ul><li>écrire une fonction avec def et return</li><li>donner une valeur par défaut à un paramètre</li><li>réutiliser une fonction sur une liste de mesures</li></ul></div>
 <p>Imaginez que vous deviez convertir des températures de Celsius en Fahrenheit dans 50 endroits de votre programme. Allez-vous recopier la formule 50 fois ? Et si elle contient une erreur, la corriger 50 fois ? Les <b>fonctions</b> règlent ce problème : on écrit la formule <b>une seule fois</b> et on l'appelle quand on en a besoin.</p>
 
 <h2>1. Qu'est-ce qu'une fonction ?</h2>
@@ -115,7 +116,7 @@ for brut in [" 1 500 FCFA ", "250F", "gratuit"]:
 <div class="cest">une maison : ce qui est dans une chambre (locale) reste dans la chambre, mais ce qui est dans le salon (global) est visible partout. Une chambre peut voir le salon, mais le salon ne voit pas dans les chambres.</div>
 <figure><svg viewBox="0 0 560 190" width="560" role="img" aria-label="Portée locale et globale">
 <g font-size="14" font-weight="700" text-anchor="middle"><rect x="10" y="10" width="540" height="170" rx="14" fill="#e8f1fb" stroke="#306998" stroke-width="2"/><text x="120" y="35" fill="#306998">Programme (global)</text><text x="120" y="60" font-family="Consolas,monospace" font-weight="400">seuil = 35</text>
-<rect x="260" y="30" width="270" height="130" rx="12" fill="#fff8dc" stroke="#e0a800" stroke-width="2"/><text x="395" y="55" fill="#9a7b00">Fonction (locale)</text><text x="395" y="85" font-family="Consolas,monospace" font-weight="400">resultat = t - seuil</text><text x="395" y="112" font-size="12" font-weight="400" fill="#555">peut LIRE seuil ✔</text><text x="395" y="135" font-size="12" font-weight="400" fill="#d64545">resultat disparaît à la sortie ✘</text></g>
+<rect x="260" y="30" width="270" height="130" rx="12" fill="#fff8dc" stroke="#e0a800" stroke-width="2"/><text x="395" y="55" fill="#9a7b00">Fonction (locale)</text><text x="395" y="85" font-family="Consolas,monospace" font-weight="400">resultat = t - seuil</text><text x="395" y="112" font-size="12" font-weight="400" fill="#555">peut LIRE seuil</text><text x="395" y="135" font-size="12" font-weight="400" fill="#d64545">resultat disparaît à la sortie</text></g>
 <path d="M170 70 C 220 90 230 90 258 90" stroke="#2e9e57" stroke-width="3" fill="none" marker-end="url(#a5)" stroke-dasharray="6"><animate attributeName="stroke-dashoffset" values="24;0" dur="1s" repeatCount="indefinite"/></path></svg></figure>
 <pre class="code">
 seuil = 35                      # variable globale
@@ -205,7 +206,7 @@ donnees = collecter(10)
 print("Mesures :", donnees)
 rapport(analyser(donnees))
 </pre>
-<div class="exo"><h3>✍️ Exercices</h3>
+<div class="exo"><h3>Exercices</h3>
 <p><b>1.</b> Écrivez une fonction <code>est_pair(n)</code> qui renvoie <code>True</code> si <code>n</code> est pair.</p>
 <pre class="code">
 def est_pair(n):
@@ -218,4 +219,40 @@ print(est_pair(4), est_pair(7))
 <p><b>3. IA.</b> Écrivez <code>normaliser(x, mini, maxi)</code> qui renvoie <code>(x - mini) / (maxi - mini)</code>, puis normalisez l'âge 32 sur l'intervalle 18 à 60.</p>
 <p><b>4. IoT.</b> Ajoutez dans le mini-projet une fonction qui affiche « RAS » si aucune alerte n'est détectée.</p></div>
 <div class="retenir"><code>def nom(parametres):</code> définit, <code>nom(valeurs)</code> appelle, <code>return</code> renvoie. Variable locale = vit dans la fonction. Module = fichier de fonctions qu'on <code>import</code>e. Une fonction = une tâche.</div>
-<div class="nav"><a href="chapitre-04.html">← Chapitre précédent : 4</a><a href="chapitre-06.html">Chapitre suivant : 6 →</a></div></main><script src="course.js"></script></body></html>
+<section class="practice-zone"><h2>Pratique guidée</h2><p class="intro">Trois exercices pour appliquer le chapitre. Remplacez chaque <code>____</code> par la bonne réponse, puis cliquez sur Vérifier : le programme est exécuté et son résultat est comparé à celui attendu. <span class="progress" data-chap="5"></span></p><div class="practice" id="c5e1" data-expected="49"><h3>Exercice 1 — Le carré d&#x27;un nombre</h3><p class="ctx">Une fonction regroupe des instructions sous un nom, pour les réutiliser.</p><ol class="consignes"><li>Complétez la définition de la fonction <code>carre</code>.</li><li>Faites-lui renvoyer <code>n * n</code>, puis affichez <code>carre(7)</code>.</li></ol><pre class="code" data-lang="py">
+____ carre(n):
+    ____ n * n
+
+print(carre(7))
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>On définit avec <code>def</code> et on renvoie un résultat avec <code>return</code>.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">def carre(n):
+    return n * n
+
+print(carre(7))</pre></details></div><div class="practice" id="c5e2" data-expected="Bonjour Awa
+Hello Awa"><h3>Exercice 2 — Un paramètre par défaut</h3><p class="ctx">Si on ne précise pas la langue, la fonction salue en français.</p><ol class="consignes"><li>Donnez la valeur <code>"fr"</code> au paramètre <code>langue</code> par défaut.</li><li>Complétez le test de la langue.</li></ol><pre class="code" data-lang="py">
+def saluer(nom, langue=____):
+    if langue ____ &quot;fr&quot;:
+        return &quot;Bonjour &quot; + nom
+    else:
+        return &quot;Hello &quot; + nom
+
+print(saluer(&quot;Awa&quot;))
+print(saluer(&quot;Awa&quot;, &quot;en&quot;))
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p>Une valeur par défaut s'écrit <code>parametre=valeur</code> dans la définition.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">def saluer(nom, langue=&quot;fr&quot;):
+    if langue == &quot;fr&quot;:
+        return &quot;Bonjour &quot; + nom
+    else:
+        return &quot;Hello &quot; + nom
+
+print(saluer(&quot;Awa&quot;))
+print(saluer(&quot;Awa&quot;, &quot;en&quot;))</pre></details></div><div class="practice" id="c5e3" data-expected="34.0"><h3>Exercice 3 — La moyenne des mesures</h3><p class="ctx">Une même fonction peut servir sur n'importe quelle liste de mesures.</p><ol class="consignes"><li>Calculez la moyenne : la somme divisée par le nombre de valeurs.</li><li>Appelez la fonction sur la liste <code>temperatures</code>.</li></ol><pre class="code" data-lang="py">
+def moyenne(valeurs):
+    return ____(valeurs) / len(valeurs)
+
+temperatures = [31, 35, 36, 34]
+print(moyenne(____))
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p><code>sum()</code> additionne tous les éléments d'une liste.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">def moyenne(valeurs):
+    return sum(valeurs) / len(valeurs)
+
+temperatures = [31, 35, 36, 34]
+print(moyenne(temperatures))</pre></details></div></section>
+<div class="nav"><a href="chapitre-04.html">Chapitre précédent : 4</a><a href="chapitre-06.html">Chapitre suivant : 6</a></div></main><script src="course.js"></script></body></html>

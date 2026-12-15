@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 6 — Initiation à Python</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🐍 La programmation est un plaisir.</a><span class="sp"></span><a href="chapitre-01.html">Ch.1</a><a href="chapitre-02.html">Ch.2</a><a href="chapitre-03.html">Ch.3</a><a href="chapitre-04.html">Ch.4</a><a href="chapitre-05.html">Ch.5</a><a href="chapitre-06.html">Ch.6</a><a href="chapitre-07.html">Ch.7</a><a href="chapitre-08.html">Ch.8</a><button class="btn" id="pdfbtn">📄 Enregistrer en PDF</button></header><main><span class="tag">Chapitre 6 · 4 h</span><h1>Manipulation des fichiers</h1>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapitre 6 — Initiation à Python</title><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script></head><body><header><a class="brand" href="index.html"><img src="images/python.png" alt="" width="22" height="22">COURS PYTHON 1 · IISAN</a><span class="sp"></span><nav aria-label="Chapitres"><span class="navlabel">Chapitres</span><a href="chapitre-01.html">1</a><a href="chapitre-02.html">2</a><a href="chapitre-03.html">3</a><a href="chapitre-04.html">4</a><a href="chapitre-05.html">5</a><a href="chapitre-06.html" aria-current="page">6</a><a href="chapitre-07.html">7</a><a href="chapitre-08.html">8</a></nav><a class="btn" id="pdfbtn" href="pdf/chapitre-06.pdf" download>Télécharger le PDF</a><button class="btn" id="themeBtn" type="button" aria-pressed="false">Mode sombre</button></header><main><span class="tag">Chapitre 6 · 4 h</span><h1>Manipulation des fichiers</h1>
+<div class="objectifs"><b>À la fin de ce chapitre, vous saurez :</b><ul><li>écrire puis relire un fichier texte</li><li>lire un fichier ligne par ligne</li><li>enregistrer et relire des données au format JSON</li></ul></div>
 <p>Jusqu'ici, tout ce que nos programmes calculaient disparaissait dès qu'ils s'arrêtaient. Or un capteur IoT doit <b>garder un historique</b> de ses mesures, un projet d'IA doit <b>charger un jeu de données</b>, et une analyse doit <b>sauvegarder ses résultats</b>. Pour cela, on lit et on écrit dans des <b>fichiers</b>.</p>
 
 <div class="attention"><b>Dans ce cours en ligne</b>, les fichiers sont créés dans une mémoire virtuelle du navigateur : ils restent tant que vous ne rechargez pas la page. Le code est <b>exactement le même</b> sur votre ordinateur, où les fichiers seront de vrais fichiers. Exécutez les blocs <b>dans l'ordre</b>, car certains lisent les fichiers créés par les précédents.</div>
@@ -9,7 +10,7 @@
 <figure><svg viewBox="0 0 640 170" width="640" role="img" aria-label="Programme, mémoire et fichier">
 <defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
 <g font-size="15" font-weight="700" text-anchor="middle"><rect x="20" y="40" width="170" height="80" rx="12" fill="#fff8dc" stroke="#e0a800" stroke-width="2"/><text x="105" y="75">Programme</text><text x="105" y="98" font-size="12" font-weight="400">variables (temporaires)</text>
-<rect x="440" y="40" width="180" height="80" rx="12" fill="#e7f7ec" stroke="#2e9e57" stroke-width="2"/><text x="530" y="75">📄 releves.txt</text><text x="530" y="98" font-size="12" font-weight="400">fichier (durable)</text></g>
+<rect x="440" y="40" width="180" height="80" rx="12" fill="#e7f7ec" stroke="#2e9e57" stroke-width="2"/><text x="530" y="75">releves.txt</text><text x="530" y="98" font-size="12" font-weight="400">fichier (durable)</text></g>
 <g stroke="#444" stroke-width="3" marker-end="url(#a6)"><path d="M195 62 H435"/><path d="M435 100 H195"/></g>
 <g font-size="13" fill="#555" text-anchor="middle"><text x="315" y="52">écrire : write()</text><text x="315" y="124">lire : read()</text></g>
 <circle cy="62" r="7" fill="#306998"><animate attributeName="cx" values="195;435" dur="2.4s" repeatCount="indefinite"/></circle><circle cy="100" r="7" fill="#d64545"><animate attributeName="cx" values="435;195" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle></svg>
@@ -186,7 +187,7 @@ with open("rapport.json", "w") as f:
 
 print(open("rapport.json").read())
 </pre>
-<div class="exo"><h3>✍️ Exercices</h3>
+<div class="exo"><h3>Exercices</h3>
 <p><b>1. IoT.</b> Écrivez dans <code>journal.txt</code> trois lignes de la forme « 08:00 - 22.5 », puis relisez le fichier et affichez chaque ligne.</p>
 <pre class="code">
 # écrivez la suite ici
@@ -198,4 +199,54 @@ import csv
 </pre>
 <p><b>3. IA.</b> Sauvegardez dans <code>parametres.json</code> un dictionnaire avec <code>epoques</code> = 50 et <code>taux</code> = 0.01, puis rechargez-le et affichez <code>epoques</code>.</p></div>
 <div class="retenir"><code>with open(nom, mode)</code> ouvre en sécurité : <code>"r"</code> lire, <code>"w"</code> écrire (efface), <code>"a"</code> ajouter. CSV pour les tableaux, JSON pour les données structurées. <code>os</code> gère les dossiers. Le trajet classique : lire → nettoyer → analyser → sauver.</div>
-<div class="nav"><a href="chapitre-05.html">← Chapitre précédent : 5</a><a href="chapitre-07.html">Chapitre suivant : 7 →</a></div></main><script src="course.js"></script></body></html>
+<section class="practice-zone"><h2>Pratique guidée</h2><p class="intro">Trois exercices pour appliquer le chapitre. Remplacez chaque <code>____</code> par la bonne réponse, puis cliquez sur Vérifier : le programme est exécuté et son résultat est comparé à celui attendu. <span class="progress" data-chap="6"></span></p><div class="practice" id="c6e1" data-expected="[&#x27;12&#x27;, &#x27;15&#x27;, &#x27;9&#x27;]"><h3>Exercice 1 — Écrire puis lire</h3><p class="ctx">Le mode <code>"w"</code> écrit dans un fichier, le mode <code>"r"</code> le relit.</p><ol class="consignes"><li>Ouvrez <code>notes.txt</code> en écriture avec le mode <code>"w"</code>.</li><li>Relisez tout le contenu avec <code>read()</code>.</li></ol><pre class="code" data-lang="py">
+with open(&quot;notes.txt&quot;, &quot;____&quot;) as f:
+    f.write(&quot;12\n15\n9\n&quot;)
+
+with open(&quot;notes.txt&quot;) as f:
+    contenu = f.____()
+
+print(contenu.split())
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p><code>"w"</code> signifie <i>write</i>, écrire.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">with open(&quot;notes.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;12\n15\n9\n&quot;)
+
+with open(&quot;notes.txt&quot;) as f:
+    contenu = f.read()
+
+print(contenu.split())</pre></details></div><div class="practice" id="c6e2" data-expected="36"><h3>Exercice 2 — Lire ligne par ligne</h3><p class="ctx">Chaque ligne du fichier est un texte. Il faut la convertir en nombre pour calculer.</p><ol class="consignes"><li>Convertissez chaque ligne en entier.</li><li>Affichez la somme des notes.</li></ol><pre class="code" data-lang="py">
+with open(&quot;notes.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;12\n15\n9\n&quot;)
+
+notes = []
+with open(&quot;notes.txt&quot;) as f:
+    for ligne in f:
+        notes.append(____(ligne))
+
+print(____(notes))
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p><code>int()</code> ignore le retour à la ligne à la fin du texte.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">with open(&quot;notes.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;12\n15\n9\n&quot;)
+
+notes = []
+with open(&quot;notes.txt&quot;) as f:
+    for ligne in f:
+        notes.append(int(ligne))
+
+print(sum(notes))</pre></details></div><div class="practice" id="c6e3" data-expected="{&quot;capteur&quot;: &quot;T1&quot;, &quot;valeur&quot;: 36.2}
+36.2"><h3>Exercice 3 — Échanger des données en JSON</h3><p class="ctx">Le JSON sert à échanger des données entre programmes, par exemple un capteur et un serveur.</p><ol class="consignes"><li>Transformez le dictionnaire en texte JSON avec <code>dumps</code>.</li><li>Relisez-le avec <code>loads</code> et affichez la valeur.</li></ol><pre class="code" data-lang="py">
+import json
+
+data = {&quot;capteur&quot;: &quot;T1&quot;, &quot;valeur&quot;: 36.2}
+texte = json.____(data)
+print(texte)
+
+retour = json.____(texte)
+print(retour[&quot;valeur&quot;])
+</pre><div class="verdict" role="status" aria-live="polite"></div><details class="hint"><summary>Besoin d'un indice ?</summary><p><code>dumps</code> donne un texte, <code>loads</code> refait un dictionnaire.</p></details><details class="sol"><summary>Voir la solution</summary><pre class="solcode">import json
+
+data = {&quot;capteur&quot;: &quot;T1&quot;, &quot;valeur&quot;: 36.2}
+texte = json.dumps(data)
+print(texte)
+
+retour = json.loads(texte)
+print(retour[&quot;valeur&quot;])</pre></details></div></section>
+<div class="nav"><a href="chapitre-05.html">Chapitre précédent : 5</a><a href="chapitre-07.html">Chapitre suivant : 7</a></div></main><script src="course.js"></script></body></html>
